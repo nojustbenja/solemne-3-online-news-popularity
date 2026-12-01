@@ -5,7 +5,7 @@ Proyecto grupal de **Introducción a la Ciencia de Datos (Semana 17, Universidad
 - **Dataset:** [Online News Popularity (UCI Machine Learning Repository)](https://archive.ics.uci.edu/dataset/332/online+news+popularity)
 - **Técnica:** Clasificación binaria (`is_popular = 1` si `shares >= 1400`, corte estándar de Fernandes et al., 2015)
 - **Stack del Dashboard:** Python + Streamlit + Plotly (despliegue en Streamlit Community Cloud)
-- **Semilla de reproducibilidad:** definida de forma centralizada en [`src/config.py`](src/config.py) (`SEED = 7319`).
+- **Semilla de reproducibilidad:** definida de forma centralizada en [`src/config.py`](src/config.py) (`SEED = 20`, el número del grupo; `DEV_SEED = 7319` solo reproduce resultados DEV históricos).
 
 ---
 
@@ -58,14 +58,22 @@ python -m src.data_loader
 
 Esto descarga y extrae `data/raw/OnlineNewsPopularity.csv` automáticamente desde el repositorio UCI.
 
-### 3. Ejecutar los cuadernos en orden
+### 3. Generar la muestra oficial (80 %, semilla 20)
+
+```bash
+python scripts/make_official_sample.py
+```
+
+`data/processed/official/sample_80.csv` no se versiona en Git. El script lo regenera de forma idéntica y lo verifica contra `sample_manifest.json` (31.715 filas).
+
+### 4. Ejecutar los cuadernos en orden
 
 Abrir Jupyter (`jupyter lab` o VS Code) y ejecutar de principio a fin:
 1. `notebooks/01_comprension_datos.ipynb`
 2. `notebooks/02_preparacion_datos.ipynb`
 3. `notebooks/03_modelado_evaluacion.ipynb`
 
-### 4. Levantar el dashboard interactivo localmente
+### 5. Levantar el dashboard interactivo localmente
 
 ```bash
 streamlit run app/app.py
