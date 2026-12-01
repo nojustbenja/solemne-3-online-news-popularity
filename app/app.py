@@ -1,0 +1,116 @@
+"""Dashboard Interactivo — Online News Popularity (Solemne III, Rol 4)."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+# Ensure project root is on sys.path when launched via `streamlit run app/app.py`
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.config import (  # noqa: E402
+    FINAL_PIPELINE_PATH,
+    METRICS_JSON_PATH,
+    POPULARITY_THRESHOLD,
+    SAMPLE_80_PATH,
+    UCI_DATASET_URL,
+)
+
+st.set_page_config(
+    page_title="Online News Popularity — Solemne III",
+    page_icon="📰",
+    layout="wide",
+)
+
+st.title("📰 Predicción de Popularidad de Noticias Online")
+st.caption(
+    f"Solemne III — Introducción a la Ciencia de Datos | Fuente: "
+    f"[UCI Online News Popularity]({UCI_DATASET_URL}) | Umbral de popularidad: "
+    f"`shares >= {POPULARITY_THRESHOLD}`"
+)
+
+tab_overview, tab_eval, tab_predict = st.tabs(
+    [
+        "1. Contexto y Exploración (9.6)",
+        "2. Resultados del Modelo (9.2)",
+        "3. Predecir Nuevo Registro (9.3–9.4)",
+    ]
+)
+
+with tab_overview:
+    st.subheader("Contexto, fuente y exploración interactiva")
+    st.info(
+        "Espacio para Rol 4: conectar `data/processed/sample_80.csv` con al menos "
+        "2 controles interactivos (ej. filtro por canal editorial y día de publicación) "
+        "que actualicen gráficos Plotly e indicadores, además del hallazgo principal y "
+        "su implicación para la decisión editorial."
+    )
+    if SAMPLE_80_PATH.exists():
+        df_sample = pd.read_csv(SAMPLE_80_PATH)
+        st.success(f"Muestra 80 % cargada correctamente: {len(df_sample):,} registros.")
+        col1, col2 = st.columns(2)
+        with col1:
+            max_shares = st.slider(
+                "Límite superior de shares para visualizar distribución",
+                min_value=1000,
+                max_value=20000,
+                value=10000,
+                step=500,
+            )
+        with col2:
+            only_weekend = st.selectbox(
+                "Filtrar por día de publicación",
+                options=["Todos", "Fin de semana", "Día de semana"],
+            )
+        filtered = df_sample[df_sample["shares"] <= max_shares]
+        if only_weekend == "Fin de semana" and "is_weekend" in filtered.columns:
+            filtered = filtered[filtered["is_weekend"] == 1]
+        elif only_weekend == "Día de semana" and "is_weekend" in filtered.columns:
+            filtered = filtered[filtered["is_weekend"] == 0]
+
+        fig = px.histogram(
+            filtered,
+            x="shares",
+            nbins=40,
+            title="Distribución de shares (muestra filtrada)",
+            labels={"shares": "Cantidad de shares", "count": "Artículos"},
+        )
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.warning(
+            "Aún no existe `data/processed/sample_80.csv`. "
+            "Ejecutar `notebooks/01_comprension_datos.ipynb` (Rol 1) para generarla."
+        )
+
+with tab_eval:
+    st.subheader("Métricas del modelo elegido sobre conjunto de prueba")
+    if METRICS_JSON_PATH.exists():
+        metrics = json.loads(METRICS_JSON_PATH.read_text(encoding="utf-8"))
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Precision (Popular)", f"{metrics.get('precision_pos', 0):.3f}")
+        c2.metric("Recall (Popular)", f"{metrics.get('recall_pos', 0):.3f}")
+        c3.metric("F1 (Popular)", f"{metrics.get('f1_pos', 0):.3f}")
+        c4.metric("ROC-AUC", f"{metrics.get('roc_auc', 0):.3f}")
+        st.json(metrics)
+    else:
+        st.warning(
+            "Aún no existe `models/metrics.json`. "
+            "Ejecutar `notebooks/03_modelado_evaluacion.ipynb` (Rol 3) para generarlo."
+        )
+
+with tab_predict:
+    st.subheader("Predicción de un nuevo artículo (CSV o formulario)")
+    if not FINAL_PIPELINE_PATH.exists():
+        st.warning(
+            "Aún no existe `models/final_pipeline.joblib`. "
+            "Ejecutar `notebooks/03_modelado_evaluacion.ipynb` (Rol 3) para exportar el modelo."
+        )
+    else:
+        st.success("Modelo serializado detectado. Rol 4: conectar formulario/CSV y validación de errores.")
