@@ -1,0 +1,62 @@
+name,dtype,description_official,missing_pct,prepublication,leakage_risk
+url,str,URL of the article,0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+timedelta,float64,Days between the article publication and the dataset acquisition,0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+n_tokens_title,float64,Number of words in the title,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+n_tokens_content,float64,Number of words in the content,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+n_unique_tokens,float64,Rate of unique words in the content,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+n_non_stop_words,float64,Rate of non-stop words in the content,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+n_non_stop_unique_tokens,float64,Rate of unique non-stop words in the content,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+num_hrefs,float64,Number of links,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+num_self_hrefs,float64,Number of links to other articles published by Mashable,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+num_imgs,float64,Number of images,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+num_videos,float64,Number of videos,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+average_token_length,float64,Average length of the words in the content,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+num_keywords,float64,Number of keywords in the metadata,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+data_channel_is_lifestyle,float64,Is data channel 'Lifestyle'?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+data_channel_is_entertainment,float64,Is data channel 'Entertainment'?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+data_channel_is_bus,float64,Is data channel 'Business'?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+data_channel_is_socmed,float64,Is data channel 'Social Media'?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+data_channel_is_tech,float64,Is data channel 'Tech'?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+data_channel_is_world,float64,Is data channel 'World'?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+kw_min_min,float64,Worst keyword (min. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+kw_max_min,float64,Worst keyword (max. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+kw_avg_min,float64,Worst keyword (avg. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+kw_min_max,float64,Best keyword (min. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+kw_max_max,float64,Best keyword (max. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+kw_avg_max,float64,Best keyword (avg. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+kw_min_avg,float64,Avg. keyword (min. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+kw_max_avg,float64,Avg. keyword (max. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+kw_avg_avg,float64,Avg. keyword (avg. shares),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+self_reference_min_shares,float64,Min. shares of referenced articles in Mashable,0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+self_reference_max_shares,float64,Max. shares of referenced articles in Mashable,0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+self_reference_avg_sharess,float64,Avg. shares of referenced articles in Mashable,0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada
+weekday_is_monday,float64,Was the article published on a Monday?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+weekday_is_tuesday,float64,Was the article published on a Tuesday?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+weekday_is_wednesday,float64,Was the article published on a Wednesday?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+weekday_is_thursday,float64,Was the article published on a Thursday?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+weekday_is_friday,float64,Was the article published on a Friday?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+weekday_is_saturday,float64,Was the article published on a Saturday?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+weekday_is_sunday,float64,Was the article published on a Sunday?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+is_weekend,float64,Was the article published on the weekend?,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+LDA_00,float64,Closeness to LDA topic 0,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+LDA_01,float64,Closeness to LDA topic 1,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+LDA_02,float64,Closeness to LDA topic 2,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+LDA_03,float64,Closeness to LDA topic 3,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+LDA_04,float64,Closeness to LDA topic 4,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+global_subjectivity,float64,Text subjectivity,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+global_sentiment_polarity,float64,Text sentiment polarity,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+global_rate_positive_words,float64,Rate of positive words in the content,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+global_rate_negative_words,float64,Rate of negative words in the content,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+rate_positive_words,float64,Rate of positive words among non-neutral tokens,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+rate_negative_words,float64,Rate of negative words among non-neutral tokens,0.0,Posible en borrador; pendiente de confirmación editorial,Reproducibilidad y momento por verificar
+avg_positive_polarity,float64,Avg. polarity of positive words,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+min_positive_polarity,float64,Min. polarity of positive words,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+max_positive_polarity,float64,Max. polarity of positive words,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+avg_negative_polarity,float64,Avg. polarity of negative words,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+min_negative_polarity,float64,Min. polarity of negative words,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+max_negative_polarity,float64,Max. polarity of negative words,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+title_subjectivity,float64,Title subjectivity,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+title_sentiment_polarity,float64,Title polarity,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+abs_title_subjectivity,float64,Absolute subjectivity level,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+abs_title_sentiment_polarity,float64,Absolute polarity level,0.0,Pendiente de extractor y ajuste temporal,Modelo de texto y momento de ajuste por verificar
+shares,int64,Number of shares (target),0.0,No o no demostrada,Objetivo/metadato o historia posterior no verificada

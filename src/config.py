@@ -26,10 +26,14 @@ FINAL_PIPELINE_PATH = MODELS_DIR / "final_pipeline.joblib"
 METRICS_JSON_PATH = MODELS_DIR / "metrics.json"
 
 # Reproducibility
-# Fixed random seed for the whole project.
-# NOTE: If an official group number is assigned by the course, update SEED here
-# so all notebooks, sampling (80% stratified), and CV splits stay 100% consistent.
-SEED = 7319
+# El usuario confirmó el número; la ratificación del criterio es independiente.
+GROUP_NUMBER = 20
+GROUP_NUMBER_CONFIRMED = True
+SEED = GROUP_NUMBER
+OFFICIAL_SEED = GROUP_NUMBER
+DEV_SEED = 7319  # Solo para reproducir los resultados DEV históricos.
+# No activar hasta revisión y aceptación humana de la integración real del Rol 2.
+ROLE2_INTEGRATION_APPROVED = False
 
 # Sampling & target configuration
 SAMPLE_FRACTION = 0.80
