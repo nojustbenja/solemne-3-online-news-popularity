@@ -1,5 +1,6 @@
 # Python
 __pycache__/
+.pytest_cache/
 *.py[cod]
 *$py.class
 *.egg-info/
@@ -20,9 +21,16 @@ Thumbs.db
 data/raw/*.csv
 data/raw/*.zip
 data/raw/*.names
+data/processed/dev/sample_80.csv
+data/processed/official/sample_80.csv
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
+# Reproducible local model binaries remain on disk, outside Git
+models/**/*.joblib
+
 # Secrets / Environment
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml

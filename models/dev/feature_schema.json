@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "mode": "DEV",
+  "original_features": [
+    {
+      "name": "n_tokens_title",
+      "description": "Número de tokens del título",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    },
+    {
+      "name": "n_tokens_content",
+      "description": "Número de tokens del contenido",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    },
+    {
+      "name": "n_unique_tokens",
+      "description": "Proporción de tokens únicos del contenido",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    },
+    {
+      "name": "num_hrefs",
+      "description": "Número de enlaces en el contenido",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    },
+    {
+      "name": "num_self_hrefs",
+      "description": "Número de enlaces al propio medio",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    },
+    {
+      "name": "num_imgs",
+      "description": "Número de imágenes",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    },
+    {
+      "name": "num_videos",
+      "description": "Número de videos",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    },
+    {
+      "name": "average_token_length",
+      "description": "Longitud media de tokens",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    },
+    {
+      "name": "num_keywords",
+      "description": "Número de palabras clave",
+      "type": "number",
+      "required": true,
+      "minimum": 0
+    }
+  ],
+  "derived_features": [],
+  "classes": {
+    "0": "no popular",
+    "1": "popular"
+  },
+  "limitations": "Los rangos máximos y reproducibilidad editorial requieren validación."
+}
