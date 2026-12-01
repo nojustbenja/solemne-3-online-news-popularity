@@ -8,14 +8,14 @@
 - **Título:** Predicción de Popularidad de Artículos Digitales — Online News Popularity
 - **Asignatura:** Introducción a la Ciencia de Datos — Solemne III (Semana 17)
 - **Integrantes:**
-  1. [Nombre Integrante 1]
-  2. [Nombre Integrante 2]
-  3. [Nombre Integrante 3]
-  4. [Nombre Integrante 4]
-  5. [Nombre Integrante 5]
+  1. Simón (Rol 1 — Comprensión del problema, datos y muestreo)
+  2. Guille (Rol 2 — Preparación de datos, PCA e ingeniería de características con IA)
+  3. Vicente (Rol 3 — Modelado y evaluación técnica)
+  4. Carlita (Rol 4 — Dashboard interactivo y despliegue web)
+  5. Benjamín Zamora (Rol 5 — Evaluación del problema, aplicación, revisión IA e integración final)
 - **Conjunto de datos:** Online News Popularity (UCI Machine Learning Repository)
 - **Enlace al Dashboard (URL pública):** [Pendiente despliegue Streamlit Cloud]
-- **Enlace al Repositorio:** [URL GitHub]
+- **Enlace al Repositorio:** https://github.com/nojustbenja/solemne-3-online-news-popularity
 - **Enlace a la Presentación Grabada (≤10 min):** [Pendiente]
 
 ---
@@ -77,3 +77,11 @@
 - **Anexo A:** Preguntas CRISP-DM (`1.1`, `2.1`, `3.1`, `4.1`).
 - **Anexo B:** Registro completo de Revisión Crítica con IA (`8.1`, `8.2`).
 - **Anexo C:** Declaración de contribuciones por integrante y declaración de uso de IA.
+
+| Integrante | Rol asignado | Tareas realizadas |
+| :--- | :--- | :--- |
+| Simón | Rol 1 — Problema, Datos y Muestreo | Fases 1–2 (`1.1–1.5`, `2.1–2.7`), `01_comprension_datos.ipynb`, muestra 80 % |
+| Guille | Rol 2 — Preparación, PCA y Features IA | Fase 3 (`3.1–3.6`), `02_preparacion_datos.ipynb`, `src/preprocessing.py` |
+| Vicente | Rol 3 — Modelado y Evaluación Técnica | Fases 4–5 (`4.1–4.6`, `5.1–5.3`), `03_modelado_evaluacion.ipynb`, `src/modeling.py` |
+| Carlita | Rol 4 — Dashboard y Despliegue Web | Fase 9 (`9.1–9.6`), `app/app.py`, despliegue público Streamlit Cloud |
+| Benjamín Zamora | Rol 5 — Evaluación, Revisión IA e Integración | Fases 6–8 (`6.1–8.3`), coordinación Git/PRs, informe final y guion de video |
