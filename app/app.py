@@ -19,9 +19,10 @@ from src.config import (  # noqa: E402
     FINAL_PIPELINE_PATH,
     METRICS_JSON_PATH,
     POPULARITY_THRESHOLD,
-    SAMPLE_80_PATH,
     UCI_DATASET_URL,
 )
+
+SAMPLE_80_PATH = PROJECT_ROOT / "data" / "processed" / "official" / "sample_80.csv"
 
 st.set_page_config(
     page_title="Online News Popularity — Solemne III",
@@ -46,12 +47,13 @@ tab_overview, tab_eval, tab_predict = st.tabs(
 
 with tab_overview:
     st.subheader("Contexto, fuente y exploración interactiva")
-    st.info(
-        "Espacio para Rol 4: conectar `data/processed/sample_80.csv` con al menos "
-        "2 controles interactivos (ej. filtro por canal editorial y día de publicación) "
-        "que actualicen gráficos Plotly e indicadores, además del hallazgo principal y "
-        "su implicación para la decisión editorial."
+    st.markdown(
+        "Explora cómo se distribuyen los shares según el día de publicación. "
+        "Usa el límite para ajustar el rango del gráfico y el selector para "
+        "comparar fines de semana con días hábiles. Los patrones son descriptivos "
+        "y no demuestran que el día cause una mayor difusión."
     )
+
     if SAMPLE_80_PATH.exists():
         df_sample = pd.read_csv(SAMPLE_80_PATH)
         st.success(f"Muestra 80 % cargada correctamente: {len(df_sample):,} registros.")
@@ -74,6 +76,20 @@ with tab_overview:
             filtered = filtered[filtered["is_weekend"] == 1]
         elif only_weekend == "Día de semana" and "is_weekend" in filtered.columns:
             filtered = filtered[filtered["is_weekend"] == 0]
+
+        popular_pct = (
+            (filtered["shares"] >= POPULARITY_THRESHOLD).mean() * 100
+            if not filtered.empty
+            else 0
+        )
+
+        metric1, metric2, metric3 = st.columns(3)
+        metric1.metric("Artículos filtrados", f"{len(filtered):,}")
+        metric2.metric("Populares", f"{popular_pct:.1f}%")
+        metric3.metric(
+            "Mediana de shares",
+            f"{filtered['shares'].median():,.0f}" if not filtered.empty else "—",
+        )
 
         fig = px.histogram(
             filtered,
