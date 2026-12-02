@@ -4,11 +4,11 @@
   "source_target": "shares",
   "popularity_threshold": 1400,
   "positive_rule": "shares >= 1400",
-  "recall_pos": 0.70,
+  "recall_pos": 0.7,
   "f1_macro": 0.65,
   "selection_metric": "f1_macro",
-  "ratification_status": "pendiente",
-  "agreement_date": null,
-  "agreement_reference": null,
-  "human_responsibility": "La confirmación y su evidencia corresponden al grupo; este archivo no acredita aprobación independiente."
+  "ratification_status": "ratificado",
+  "agreement_date": "2026-12-01",
+  "agreement_reference": "Confirmación de Benjamín Zamora (Rol 5) durante la revisión del PR #1, 2026-12-01. Pendiente de acuse de los demás integrantes.",
+  "human_responsibility": "La confirmación corresponde al grupo; este registro documenta la confirmación de un integrante y no acredita aprobación independiente."
 }
