@@ -8,7 +8,7 @@ import pandas as pd
 class SamplingTests(unittest.TestCase):
     def test_dev_roundtrip_and_reproducibility(self):
         from src.sampling import generate_sample, verify_sample
-        with tempfile.TemporaryDirectory(dir='/Users/chubi/.hermes/cache/scratch') as d:
+        with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             raw, sample, manifest = (d / x for x in ('raw.csv', 'sample.csv', 'manifest.json'))
             pd.DataFrame({' shares ': [100, 1400] * 20, ' text ': [f'x{i}' for i in range(40)]}).to_csv(raw, index=False)
@@ -22,7 +22,7 @@ class SamplingTests(unittest.TestCase):
 
     def test_official_group_confirmation_and_dev_relabel(self):
         from src.sampling import generate_sample, verify_sample
-        with tempfile.TemporaryDirectory(dir='/Users/chubi/.hermes/cache/scratch') as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             raw, sample, manifest = (d / x for x in ('raw.csv', 'sample.csv', 'manifest.json'))
             pd.DataFrame({'shares': [0, 1400] * 30}).to_csv(raw, index=False)
@@ -41,7 +41,7 @@ class SamplingTests(unittest.TestCase):
     def test_manifest_and_sample_tampering(self):
         import json
         from src.sampling import generate_sample, verify_sample
-        with tempfile.TemporaryDirectory(dir='/Users/chubi/.hermes/cache/scratch') as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             raw, sample, manifest = (d / x for x in ('raw.csv', 'sample.csv', 'manifest.json'))
             pd.DataFrame({'shares': [10, 1400] * 30, 'text': [str(i) for i in range(60)]}).to_csv(raw, index=False)
@@ -70,7 +70,7 @@ class SamplingTests(unittest.TestCase):
 
     def test_existing_files_are_not_overwritten(self):
         from src.sampling import generate_sample
-        with tempfile.TemporaryDirectory(dir='/Users/chubi/.hermes/cache/scratch') as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             raw, sample, manifest = (d / x for x in ('raw.csv', 'sample.csv', 'manifest.json'))
             pd.DataFrame({'shares': [0, 1400] * 20}).to_csv(raw, index=False)
@@ -89,7 +89,7 @@ class SamplingTests(unittest.TestCase):
         import hashlib
         import json
         from src.sampling import generate_sample, verify_sample
-        with tempfile.TemporaryDirectory(dir='/Users/chubi/.hermes/cache/scratch') as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             raw, sample, manifest = (d / x for x in ('raw.csv', 'sample.csv', 'manifest.json'))
             pd.DataFrame({'shares': [0, 1400] * 30}).to_csv(raw, index=False)
@@ -112,7 +112,7 @@ class SamplingTests(unittest.TestCase):
     def test_invalid_source_and_split_order(self):
         from sklearn.model_selection import train_test_split
         from src.sampling import generate_sample, verify_sample
-        with tempfile.TemporaryDirectory(dir='/Users/chubi/.hermes/cache/scratch') as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             raw, sample, manifest = (d / x for x in ('raw.csv', 'sample.csv', 'manifest.json'))
             for bad in (-1, float('inf'), float('nan'), 'invalid'):
