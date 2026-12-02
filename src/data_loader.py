@@ -5,9 +5,10 @@ from __future__ import annotations
 import io
 import zipfile
 from pathlib import Path
+from urllib.request import urlopen
 
 import pandas as pd
-import requests
+
 
 from src.config import (
     POPULARITY_THRESHOLD,
@@ -25,10 +26,12 @@ def download_dataset(force: bool = False) -> Path:
     if RAW_CSV_PATH.exists() and not force:
         return RAW_CSV_PATH
 
-    response = requests.get(UCI_ZIP_URL, timeout=60)
-    response.raise_for_status()
-
-    with zipfile.ZipFile(io.BytesIO(response.content)) as outer_zip:
+    with urlopen(UCI_ZIP_URL, timeout=60) as response:
+        payload = response.read()
+    with zipfile.ZipFile(io.BytesIO(payload)) as outer_zip:
+        for name in outer_zip.namelist():
+            if name.endswith("OnlineNewsPopularity.names"):
+                (RAW_DATA_DIR / "OnlineNewsPopularity.names").write_bytes(outer_zip.read(name))
         # UCI archive may contain the CSV directly or nested inside another zip
         for name in outer_zip.namelist():
             if name.endswith("OnlineNewsPopularity.csv"):

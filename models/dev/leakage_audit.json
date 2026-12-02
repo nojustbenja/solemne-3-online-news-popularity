@@ -1,0 +1,72 @@
+{
+  "mode": "DEV",
+  "provisional": true,
+  "excluded": [
+    "shares",
+    "is_popular",
+    "url",
+    "timedelta",
+    "kw_*",
+    "self_reference_*",
+    "identificadores"
+  ],
+  "allowed": [
+    "n_tokens_title",
+    "n_tokens_content",
+    "n_unique_tokens",
+    "num_hrefs",
+    "num_self_hrefs",
+    "num_imgs",
+    "num_videos",
+    "average_token_length",
+    "num_keywords"
+  ],
+  "duplicate_matches_in_sample": {
+    "exact": 552,
+    "near_rounded_1_decimal": 559,
+    "url": 0
+  },
+  "shared_row_ids": 0,
+  "shared_duplicate_groups": 0,
+  "group_split": true,
+  "group_cv": true,
+  "url_check": "verificada",
+  "test_fraction": 0.33324925114299225,
+  "questions": {
+    "objetivo_o_futuro_en_X": {
+      "respuesta": "No",
+      "evidencia": [
+        "n_tokens_title",
+        "n_tokens_content",
+        "n_unique_tokens",
+        "num_hrefs",
+        "num_self_hrefs",
+        "num_imgs",
+        "num_videos",
+        "average_token_length",
+        "num_keywords"
+      ],
+      "accion": "lista permitida"
+    },
+    "preprocesamiento_fuera_de_folds": {
+      "respuesta": "No",
+      "evidencia": "Pipeline se clona y ajusta dentro de cada fold",
+      "accion": "mantener dentro del Pipeline"
+    },
+    "duplicados_verificados_cruzan_train_test": {
+      "respuesta": "No",
+      "evidencia": "grupos por atributos exactos y redondeados, y URL si existe",
+      "accion": "separación por grupos"
+    },
+    "disponibilidad_temporal_y_reproduccion_confirmada": {
+      "respuesta": "Pendiente",
+      "evidencia": "no se dispone del proceso editorial original",
+      "accion": "confirmar definiciones y extracción antes de uso oficial"
+    }
+  },
+  "limitations": [
+    "La aproximación por redondeo no detecta todos los casi duplicados",
+    "Colisiones de hash no se han descartado",
+    "La auditoría no demuestra disponibilidad editorial real"
+  ]
+}
