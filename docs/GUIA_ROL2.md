@@ -55,4 +55,4 @@ Con las 9 variables de DEV (semilla 7319, solo referencia), el Random Forest tie
 
 ## 6. Cuando termines
 
-Avisa a Vicente (Rol 3). Él integra tu transformador, levanta `ROLE2_INTEGRATION_APPROVED` en `src/config.py` y entrena el modelo oficial con semilla 20.
+Avisa a Simón (Rol 3) y a Vicente (Rol 1). Simón integra tu transformador, levanta `ROLE2_INTEGRATION_APPROVED` en `src/config.py` y entrena el modelo oficial con semilla 20.
