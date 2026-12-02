@@ -8,9 +8,9 @@
 
 | Rol | Integrante | Rama | Fases / Requisitos | Peso |
 | :--- | :--- | :--- | :--- | :---: |
-| **Rol 1** | **Simón** | `feat/rol-1-datos` | Fases 1 y 2 (`1.1–1.5`, `2.1–2.7`) | 25 % |
+| **Rol 1** | **Vicente** | `feat/rol-1-datos` | Fases 1 y 2 (`1.1–1.5`, `2.1–2.7`) | 25 % |
 | **Rol 2** | **Guille** | `feat/rol-2-preparacion` | Fase 3 (`3.1–3.6`) | 15 % |
-| **Rol 3** | **Vicente** | `feat/rol-3-modelado` | Fases 4 y 5 (`4.1–4.6`, `5.1–5.3`) | 25 % |
+| **Rol 3** | **Simón** | `feat/rol-3-modelado` | Fases 4 y 5 (`4.1–4.6`, `5.1–5.3`) | 25 % |
 | **Rol 4** | **Carlita** | `feat/rol-4-dashboard` | Fase 9 (`9.1–9.6`) | 15 % |
 | **Rol 5** | **Benjamín Zamora** | `feat/rol-5-informe-ia` | Fases 6, 7 y 8 (`6.1–8.3`) + Integración final | 20 % |
 
@@ -18,7 +18,7 @@
 
 ## Distribución de roles (100 % de la rúbrica)
 
-### Rol 1 (Simón) — Comprensión del Problema, Datos y Muestreo (25 %)
+### Rol 1 (Vicente) — Comprensión del Problema, Datos y Muestreo (25 %)
 - **Rama:** `feat/rol-1-datos`
 - **Archivos propios:** `notebooks/01_comprension_datos.ipynb`, `data/processed/sample_80.csv`
 - **Requisitos cubiertos:**
@@ -38,7 +38,7 @@
   - `3.6`: Registro de cambios en pregunta/umbral o declaración explícita de que no hubo cambios.
 - **Entrega clave para los demás:** funciones reproducibles en `src/preprocessing.py` (ajustadas solo sobre `train` para evitar fuga) y generación de `train.csv` / `test.csv`.
 
-### Rol 3 (Vicente) — Modelado y Evaluación Técnica (25 %)
+### Rol 3 (Simón) — Modelado y Evaluación Técnica (25 %)
 - **Rama:** `feat/rol-3-modelado`
 - **Archivos propios:** `notebooks/03_modelado_evaluacion.ipynb`, `src/modeling.py`, `models/final_pipeline.joblib`, `models/metrics.json`
 - **Requisitos cubiertos:**
