@@ -20,11 +20,11 @@
 
 ### Rol 1 (Vicente) — Comprensión del Problema, Datos y Muestreo (25 %)
 - **Rama:** `feat/rol-1-datos`
-- **Archivos propios:** `notebooks/01_comprension_datos.ipynb`, `data/processed/sample_80.csv`
+- **Archivos propios:** `notebooks/01_comprension_datos.ipynb`, `data/processed/official/sample_80.csv`
 - **Requisitos cubiertos:**
   - `1.1`–`1.5`: 3 preguntas CRISP-DM (*Business Understanding*), contexto, usuario (rol concreto) y decisión, pregunta analítica (clasificación) y criterio de éxito fijado antes de modelar (métrica, umbral y justificación).
   - `2.1`–`2.7`: 3 preguntas CRISP-DM (*Data Understanding*), ficha UCI, tabla de variables relevantes, calidad de datos (faltantes, duplicados, atípicos con método declarado, distribución objetivo, ≥3 gráficos interpretados), declaración de datos sintéticos con cita UCI, ≥3 limitaciones y generación de la **muestra estratificada del 80 %** con `SEED` de `src/config.py` + tabla comparativa completo vs muestra.
-- **Entrega clave para los demás:** guardar `data/processed/sample_80.csv` para que Rol 2 y Rol 3 trabajen sobre exactamente la misma muestra.
+- **Entrega clave para los demás:** guardar `data/processed/official/sample_80.csv` y `sample_manifest.json` para que Rol 2 y Rol 3 trabajen sobre exactamente la misma muestra verificable.
 
 ### Rol 2 (Guille) — Preparación de Datos, PCA e Ingeniería de Características con IA (15 %)
 - **Rama:** `feat/rol-2-preparacion`
@@ -36,7 +36,7 @@
   - `3.4`: Creación de **≥3 variables nuevas con ayuda de IA** y demostración de su aporte (comparando métrica o importancia de variables).
   - `3.5`: ≥2 decisiones críticas de preparación justificadas (ej. manejo de atípicos, eliminación de `url`/`timedelta`, escalado).
   - `3.6`: Registro de cambios en pregunta/umbral o declaración explícita de que no hubo cambios.
-- **Entrega clave para los demás:** funciones reproducibles en `src/preprocessing.py` (ajustadas solo sobre `train` para evitar fuga) y generación de `train.csv` / `test.csv`.
+- **Entrega clave para los demás:** funciones reproducibles en `src/preprocessing.py` que Rol 3 integra dentro de su pipeline y folds. Rol 3 es responsable de crear la partición y, si necesita `train.csv` / `test.csv`, exportarlos desde el mismo plan; Rol 2 no inspecciona el holdout.
 
 ### Rol 3 (Simón) — Modelado y Evaluación Técnica (25 %)
 - **Rama:** `feat/rol-3-modelado`
