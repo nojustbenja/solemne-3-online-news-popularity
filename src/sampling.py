@@ -60,8 +60,24 @@ def _make(raw_bytes, mode, seed, group):
     return selected, sample, manifest
 
 
+def _comparable(manifest):
+    """Drop library versions: samples are checked by IDs and bytes, not by pip versions."""
+    manifest = json.loads(json.dumps(manifest))
+    if isinstance(manifest.get('method'), dict):
+        manifest['method'].pop('sklearn_version', None)
+        manifest['method'].pop('pandas_version', None)
+    return manifest
+
+
 def _json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + '\n').encode('utf-8')
+
+
+def _same_manifest(path, manifest):
+    try:
+        return _json_bytes(_comparable(json.loads(Path(path).read_bytes()))) == _json_bytes(_comparable(manifest))
+    except ValueError:
+        return False
 
 
 def generate_sample(raw_path: Path, sample_path: Path, manifest_path: Path, *, mode: str, seed: int, group_number: int | None = None, group_confirmed: bool = False) -> dict:
@@ -72,10 +88,12 @@ def generate_sample(raw_path: Path, sample_path: Path, manifest_path: Path, *, m
     _, sample, manifest = _make(paths[0].read_bytes(), mode, seed, group_number)
     outputs = [(paths[1], sample), (paths[2], _json_bytes(manifest))]
     for path, data in outputs:
-        if path.exists() and path.read_bytes() != data:
+        if path.exists() and path.read_bytes() != data and not _same_manifest(path, manifest):
             raise FileExistsError(f'refusing to overwrite different file: {path}')
     for path, data in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
+        if path == paths[2] and path.exists() and _same_manifest(path, manifest):
+            continue
         try:
             with path.open('xb') as f:
                 f.write(data)
@@ -94,7 +112,7 @@ def verify_sample(raw_path, sample_path, manifest_path, *, expected_mode, expect
     except (ValueError, UnicodeDecodeError) as exc:
         raise ValueError('invalid manifest') from exc
     frame, regenerated_sample, expected_manifest = _make(raw_bytes, expected_mode, expected_seed, expected_group_number)
-    if _json_bytes(actual_manifest) != _json_bytes(expected_manifest):
+    if _json_bytes(_comparable(actual_manifest)) != _json_bytes(_comparable(expected_manifest)):
         raise ValueError('manifest does not match regenerated provenance')
     if actual_sample != regenerated_sample or _digest(actual_sample) != expected_manifest['sample_sha256']:
         raise ValueError('sample does not match regenerated data')
