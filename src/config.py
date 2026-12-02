@@ -17,7 +17,7 @@ DATASET_NAME = "Online News Popularity"
 UCI_DATASET_URL = "https://archive.ics.uci.edu/dataset/332/online+news+popularity"
 UCI_ZIP_URL = "https://archive.ics.uci.edu/static/public/332/online+news+popularity.zip"
 RAW_CSV_PATH = RAW_DATA_DIR / "OnlineNewsPopularity.csv"
-SAMPLE_80_PATH = PROCESSED_DATA_DIR / "sample_80.csv"
+SAMPLE_80_PATH = PROCESSED_DATA_DIR / "official" / "sample_80.csv"
 TRAIN_PATH = PROCESSED_DATA_DIR / "train.csv"
 TEST_PATH = PROCESSED_DATA_DIR / "test.csv"
 
