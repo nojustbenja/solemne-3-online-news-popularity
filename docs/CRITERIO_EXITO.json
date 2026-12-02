@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "target": "is_popular",
+  "source_target": "shares",
+  "popularity_threshold": 1400,
+  "positive_rule": "shares >= 1400",
+  "recall_pos": 0.70,
+  "f1_macro": 0.65,
+  "selection_metric": "f1_macro",
+  "ratification_status": "pendiente",
+  "agreement_date": null,
+  "agreement_reference": null,
+  "human_responsibility": "La confirmación y su evidencia corresponden al grupo; este archivo no acredita aprobación independiente."
+}
