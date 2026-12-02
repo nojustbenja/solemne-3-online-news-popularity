@@ -138,7 +138,7 @@ def test_feature_schema_requires_real_temporal_authorization_references():
     references = {
         column: f"test-fixture: approved-source-for-{column}" for column in columns
     }
-    schema = build_feature_schema(columns, references)
+    schema = build_feature_schema(columns, references, use_new_features=True)
 
     assert schema["version"] == "rol2-v1"
     assert len(schema["derived_features"]) == len(AI_FEATURE_COLUMNS)
