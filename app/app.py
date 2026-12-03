@@ -23,6 +23,7 @@ from src.config import (  # noqa: E402
     UCI_DATASET_URL,
 )
 
+
 st.set_page_config(
     page_title="Online News Popularity — Solemne III",
     page_icon="📰",
@@ -46,12 +47,18 @@ tab_overview, tab_eval, tab_predict = st.tabs(
 
 with tab_overview:
     st.subheader("Contexto, fuente y exploración interactiva")
-    st.info(
-        "Espacio para Rol 4: conectar `data/processed/sample_80.csv` con al menos "
-        "2 controles interactivos (ej. filtro por canal editorial y día de publicación) "
-        "que actualicen gráficos Plotly e indicadores, además del hallazgo principal y "
-        "su implicación para la decisión editorial."
+    st.markdown(
+        "Explora cómo se distribuyen los shares según el día de publicación. "
+        "Usa el límite para ajustar el rango del gráfico y el selector para "
+        "comparar fines de semana con días hábiles.\n\n"
+        "**Hallazgo (muestra oficial, 31.715 artículos):** los artículos de fin de "
+        "semana son populares (`shares >= 1.400`) en el **71,4 %** de los casos, frente "
+        "al **50,7 %** en día de semana; la mediana de shares es 1.900 vs 1.400. "
+        "**Implicación para la decisión editorial:** conviene priorizar la publicación "
+        "o la promoción en fin de semana; para un artículo concreto, la pestaña 2 "
+        "informa la predicción del modelo. Patrón descriptivo, no causal."
     )
+
     if SAMPLE_80_PATH.exists():
         df_sample = pd.read_csv(SAMPLE_80_PATH)
         st.success(f"Muestra 80 % cargada correctamente: {len(df_sample):,} registros.")
@@ -75,6 +82,20 @@ with tab_overview:
         elif only_weekend == "Día de semana" and "is_weekend" in filtered.columns:
             filtered = filtered[filtered["is_weekend"] == 0]
 
+        popular_pct = (
+            (filtered["shares"] >= POPULARITY_THRESHOLD).mean() * 100
+            if not filtered.empty
+            else 0
+        )
+
+        metric1, metric2, metric3 = st.columns(3)
+        metric1.metric("Artículos filtrados", f"{len(filtered):,}")
+        metric2.metric("Populares", f"{popular_pct:.1f}%")
+        metric3.metric(
+            "Mediana de shares",
+            f"{filtered['shares'].median():,.0f}" if not filtered.empty else "—",
+        )
+
         fig = px.histogram(
             filtered,
             x="shares",
@@ -82,27 +103,54 @@ with tab_overview:
             title="Distribución de shares (muestra filtrada)",
             labels={"shares": "Cantidad de shares", "count": "Artículos"},
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     else:
         st.warning(
-            "Aún no existe `data/processed/sample_80.csv`. "
-            "Ejecutar `notebooks/01_comprension_datos.ipynb` (Rol 1) para generarla."
+            "Aún no existe `data/processed/official/sample_80.csv`. "
+            "Ejecutar `python scripts/make_official_sample.py` para generarla."
         )
 
 with tab_eval:
     st.subheader("Métricas del modelo elegido sobre conjunto de prueba")
     if METRICS_JSON_PATH.exists():
         metrics = json.loads(METRICS_JSON_PATH.read_text(encoding="utf-8"))
+        if isinstance(metrics.get("test"), dict):
+            metrics = {k: v for k, v in metrics.items() if k != "test"} | metrics["test"]
+        faltan = [
+            k
+            for k in ("precision_pos", "recall_pos", "f1_pos", "roc_auc")
+            if k not in metrics
+        ]
+        if faltan:
+            st.warning(
+                f"`models/metrics.json` no trae las claves planas {faltan}. "
+                "Publicar con `publish_final_artifacts` (Rol 3), que las aplana."
+            )
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Precision (Popular)", f"{metrics.get('precision_pos', 0):.3f}")
         c2.metric("Recall (Popular)", f"{metrics.get('recall_pos', 0):.3f}")
         c3.metric("F1 (Popular)", f"{metrics.get('f1_pos', 0):.3f}")
         c4.metric("ROC-AUC", f"{metrics.get('roc_auc', 0):.3f}")
+        nombres = ["Precision", "Recall", "F1", "ROC-AUC"]
+        valores = [
+            metrics.get("precision_pos", 0),
+            metrics.get("recall_pos", 0),
+            metrics.get("f1_pos", 0),
+            metrics.get("roc_auc", 0),
+        ]
+        fig_metrics = px.bar(
+            x=nombres,
+            y=valores,
+            labels={"x": "Métrica", "y": "Valor"},
+            title="Métricas del modelo en el conjunto de prueba",
+        )
+        fig_metrics.update_yaxes(range=[0, 1])
+        st.plotly_chart(fig_metrics, width="stretch")
         st.json(metrics)
     else:
         st.warning(
             "Aún no existe `models/metrics.json`. "
-            "Ejecutar `notebooks/03_modelado_evaluacion.ipynb` (Rol 3) para generarlo."
+            "Ejecutar `notebooks/03_modelado_evaluacion_official.ipynb` (Rol 3) para generarlo."
         )
 
 with tab_predict:
@@ -110,7 +158,7 @@ with tab_predict:
     if not FINAL_PIPELINE_PATH.exists():
         st.warning(
             "Aún no existe `models/final_pipeline.joblib`. "
-            "Ejecutar `notebooks/03_modelado_evaluacion.ipynb` (Rol 3) para exportar el modelo."
+            "Ejecutar `notebooks/03_modelado_evaluacion_official.ipynb` (Rol 3) para exportar el modelo."
         )
     else:
         st.success("Modelo serializado detectado. Rol 4: conectar formulario/CSV y validación de errores.")
