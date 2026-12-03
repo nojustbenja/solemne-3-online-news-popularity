@@ -101,7 +101,7 @@ with tab_overview:
         st.plotly_chart(fig, width="stretch")
     else:
         st.warning(
-            "Aún no existe `data/processed/sample_80.csv`. "
+            "Aún no existe `data/processed/official/sample_80.csv`. "
             "Ejecutar `python scripts/make_official_sample.py` para generarla."
         )
 
