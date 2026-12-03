@@ -1,0 +1,66 @@
+{
+  "mode": "OFFICIAL",
+  "selected_model": "Random Forest",
+  "test": {
+    "accuracy": 0.6504466631634261,
+    "balanced_accuracy": 0.6483808874650792,
+    "precision_pos": 0.6701652089407192,
+    "recall_pos": 0.6791412251329525,
+    "f1_pos": 0.6746233613774213,
+    "f1_macro": 0.6485060494443873,
+    "confusion_matrix": [
+      [
+        2741,
+        1697
+      ],
+      [
+        1629,
+        3448
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.6272311212814645,
+        "recall": 0.6176205497972059,
+        "f1-score": 0.6223887375113533,
+        "support": 4438.0
+      },
+      "1": {
+        "precision": 0.6701652089407192,
+        "recall": 0.6791412251329525,
+        "f1-score": 0.6746233613774213,
+        "support": 5077.0
+      },
+      "accuracy": 0.6504466631634261,
+      "macro avg": {
+        "precision": 0.6486981651110919,
+        "recall": 0.6483808874650792,
+        "f1-score": 0.6485060494443873,
+        "support": 9515.0
+      },
+      "weighted avg": {
+        "precision": 0.6501398299568231,
+        "recall": 0.6504466631634261,
+        "f1-score": 0.650260012904735,
+        "support": 9515.0
+      }
+    },
+    "roc_auc": 0.6924906684911755,
+    "criterion": {
+      "version": "1.0",
+      "target": "is_popular",
+      "source_target": "shares",
+      "popularity_threshold": 1400,
+      "positive_rule": "shares >= 1400",
+      "recall_pos": 0.7,
+      "f1_macro": 0.65,
+      "selection_metric": "f1_macro",
+      "ratification_status": "ratificado",
+      "agreement_date": "2026-12-03",
+      "agreement_reference": "Criterio fijado antes de modelar y confirmado primero por Benjamín Zamora en el PR #1 (2026-12-01). Acuse de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón.",
+      "human_responsibility": "La confirmación corresponde al grupo; este registro documenta los acuses informados y no acredita aprobación independiente.",
+      "met": false,
+      "official": true
+    }
+  }
+}
