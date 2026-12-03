@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "approval_status": "pendiente",
-  "agreement_date": null,
-  "agreement_reference": null,
+  "approval_status": "aprobado",
+  "agreement_date": "2026-12-03",
+  "agreement_reference": "Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón.",
   "use_new_features": true,
   "use_pca": false,
   "groups": [

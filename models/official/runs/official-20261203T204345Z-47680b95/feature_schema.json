@@ -1,0 +1,359 @@
+{
+  "version": "rol2-v1",
+  "features": [
+    {
+      "name": "num_imgs",
+      "type": "integer",
+      "minimum": 0,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos del borrador y sus metadatos en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "num_videos",
+      "type": "integer",
+      "minimum": 0,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos del borrador y sus metadatos en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "num_keywords",
+      "type": "integer",
+      "minimum": 0,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos del borrador y sus metadatos en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "data_channel_is_lifestyle",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Canal editorial asignado en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "data_channel_is_entertainment",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Canal editorial asignado en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "data_channel_is_bus",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Canal editorial asignado en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "data_channel_is_socmed",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Canal editorial asignado en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "data_channel_is_tech",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Canal editorial asignado en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "data_channel_is_world",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Canal editorial asignado en el CMS antes de publicar. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "weekday_is_monday",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Fecha de publicación programada, fijada antes de decidir la promoción. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "weekday_is_tuesday",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Fecha de publicación programada, fijada antes de decidir la promoción. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "weekday_is_wednesday",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Fecha de publicación programada, fijada antes de decidir la promoción. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "weekday_is_thursday",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Fecha de publicación programada, fijada antes de decidir la promoción. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "weekday_is_friday",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Fecha de publicación programada, fijada antes de decidir la promoción. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "weekday_is_saturday",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Fecha de publicación programada, fijada antes de decidir la promoción. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "weekday_is_sunday",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Fecha de publicación programada, fijada antes de decidir la promoción. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "is_weekend",
+      "type": "integer",
+      "allowed_values": [
+        0,
+        1
+      ],
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Fecha de publicación programada, fijada antes de decidir la promoción. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "n_tokens_title",
+      "type": "integer",
+      "minimum": 0,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "n_tokens_content",
+      "type": "integer",
+      "minimum": 0,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "n_unique_tokens",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "n_non_stop_words",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "n_non_stop_unique_tokens",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "num_hrefs",
+      "type": "integer",
+      "minimum": 0,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "num_self_hrefs",
+      "type": "integer",
+      "minimum": 0,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    },
+    {
+      "name": "average_token_length",
+      "type": "number",
+      "minimum": 0,
+      "required": true,
+      "missing": "impute",
+      "temporal_authorized": true,
+      "authorization_reference": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada. Acuerdo 2026-12-03: Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón."
+    }
+  ],
+  "excluded": [
+    "shares",
+    "is_popular",
+    "url",
+    "timedelta",
+    "source_row_id",
+    "kw_*",
+    "self_reference_*"
+  ],
+  "derived_features": [
+    {
+      "name": "total_media_items",
+      "formula": "num_imgs + num_videos",
+      "inputs": [
+        "num_imgs",
+        "num_videos"
+      ],
+      "units": "media items",
+      "zero_denominator": null
+    },
+    {
+      "name": "video_share_of_media",
+      "formula": "num_videos / (num_imgs + num_videos)",
+      "inputs": [
+        "num_imgs",
+        "num_videos"
+      ],
+      "units": "proportion in [0, 1]",
+      "zero_denominator": "0 when there are no media items"
+    },
+    {
+      "name": "media_items_per_keyword",
+      "formula": "(num_imgs + num_videos) / num_keywords",
+      "inputs": [
+        "num_imgs",
+        "num_videos",
+        "num_keywords"
+      ],
+      "units": "media items per keyword",
+      "zero_denominator": "0 when num_keywords is zero"
+    }
+  ],
+  "active_groups": [
+    {
+      "columns": [
+        "data_channel_is_bus",
+        "data_channel_is_entertainment",
+        "data_channel_is_lifestyle",
+        "data_channel_is_socmed",
+        "data_channel_is_tech",
+        "data_channel_is_world"
+      ],
+      "min_active": 0,
+      "max_active": 1,
+      "message": "Un artículo puede tener como máximo un canal"
+    },
+    {
+      "columns": [
+        "weekday_is_friday",
+        "weekday_is_monday",
+        "weekday_is_saturday",
+        "weekday_is_sunday",
+        "weekday_is_thursday",
+        "weekday_is_tuesday",
+        "weekday_is_wednesday"
+      ],
+      "min_active": 1,
+      "max_active": 1,
+      "message": "Un artículo debe tener exactamente un día de publicación"
+    },
+    {
+      "columns": [
+        "is_weekend",
+        "weekday_is_friday",
+        "weekday_is_monday",
+        "weekday_is_thursday",
+        "weekday_is_tuesday",
+        "weekday_is_wednesday"
+      ],
+      "min_active": 1,
+      "max_active": 1,
+      "message": "is_weekend no coincide con el día de publicación"
+    }
+  ]
+}
