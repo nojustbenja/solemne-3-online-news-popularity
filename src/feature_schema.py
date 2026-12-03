@@ -62,6 +62,14 @@ def validate_feature_schema(schema: dict[str, Any]) -> None:
             raise ValueError(f"Atributo sin autorización temporal documentada: {name}")
         if "minimum" in spec and "maximum" in spec and spec["minimum"] > spec["maximum"]:
             raise ValueError(f"Dominio inválido: {name}")
+    for group in schema.get("active_groups", []):
+        if not isinstance(group, dict) or not isinstance(group.get("message"), str) or not group["message"].strip():
+            raise ValueError("Grupo de indicadores sin mensaje")
+        columns, low, high = group.get("columns"), group.get("min_active"), group.get("max_active")
+        if not isinstance(columns, list) or not columns or not set(columns) <= seen:
+            raise ValueError("Grupo de indicadores con columnas ajenas al esquema")
+        if type(low) is not int or type(high) is not int or not 0 <= low <= high <= len(columns):
+            raise ValueError("Grupo de indicadores con límites inválidos")
     for derived in schema["derived_features"]:
         if not isinstance(derived, dict) or not isinstance(derived.get("name"), str) or not derived["name"].strip():
             raise ValueError("Los derivados requieren definición explícita")
@@ -111,6 +119,13 @@ class ConfiguredInputValidator(BaseEstimator, TransformerMixin):
             if "allowed_values" in spec and not values.dropna().isin(spec["allowed_values"]).all():
                 raise ValueError(f"Valor fuera de dominio: {name}")
             out[name] = values
+        for group in self.schema.get("active_groups", []):
+            indicators = out[group["columns"]]
+            active = indicators.sum(axis=1)
+            # A missing indicator could still be the active one, so only complete rows can be "too few".
+            too_few = (active < group["min_active"]) & indicators.notna().all(axis=1)
+            if ((active > group["max_active"]) | too_few).any():
+                raise ValueError(group["message"])
         return out
 
 

@@ -64,3 +64,20 @@ Las 10.569 predicciones/probabilidades guardadas del bosque, matriz, métricas y
 Tras la barrera de Rol 2 se ejecutó la suite completa una última vez: `TMPDIR="$HOME/.hermes/cache/scratch" MPLCONFIGDIR="$HOME/.hermes/cache/scratch/matplotlib" .venv/bin/python -m pytest tests -q` → **45 aprobadas, una advertencia** esperada de scikit-learn por clase única. Las pruebas de entrenamiento usan únicamente fixtures pequeños aislados. Los tres notebooks se validaron estructuralmente sin ejecución ni salidas de error.
 
 Se verificaron manifiestos, código y pruebas, y se excluyeron mediante `.gitignore` las dos muestras CSV reproducibles, los binarios joblib en `models/` y cachés de pytest; también permanecen excluidos `.venv`, datos UCI originales, cachés de Python/Jupyter y credenciales. Los archivos locales se conservan. Se incluyen manifiestos, evidencia tabular y gráfica, notebooks, documentación, código y pruebas. Sin descarga, reentrenamiento real ni ejecución OFFICIAL. El criterio sigue pendiente y `ROLE2_INTEGRATION_APPROVED = False`; la integración Rol 2 y la revisión humana siguen siendo requisitos externos.
+
+## Iteración 6 — integración técnica del Rol 2 y cuaderno oficial (2026-12-02)
+
+Se revisó `feat/rol-2-preparacion` (commit `5ff257c`) en una copia aislada: 51 pruebas aprobadas, cuaderno 02 ejecutado completo, hashes de fuente y muestra oficial iguales a los documentados. Las cifras de CV del cuaderno 02 se reprodujeron salvo diferencias desde el cuarto decimal en tres variantes; la diferencia de F1 macro por las tres variables nuevas cambia de signo entre equipos (−0,00005 y +0,00008), por lo que no hay mejora demostrada.
+
+**Correcciones:**
+- `build_feature_schema` define ahora el dominio de cada variable (conteos enteros ≥ 0, proporciones en [0, 1], indicadores 0/1) y reglas de combinación: máximo un canal, exactamente un día e `is_weekend` coherente. Son límites por definición, no aprendidos de los datos. Las 39.643 filas de la fuente sin la anomalía conocida (ID 31037, fuera de la muestra oficial) los cumplen.
+- `build_feature_schema` y `build_preprocessor` comparten el valor por defecto `use_new_features=False`, y `make_pipeline` rechaza que no coincidan. Antes se podía declarar las variables nuevas y entrenar sin ellas.
+- La importancia por permutación se calcula después de validar la entrada. Con las reglas anteriores, desordenar un solo indicador detenía el experimento tras evaluar test; hay una prueba de regresión.
+
+**Preparado:** `docs/VARIABLES_OFICIALES.json` con 25 variables originales propuestas (sin LDA ni sentimiento), tres nuevas y sin PCA, en estado **pendiente**. `notebooks/03_modelado_evaluacion_official.ipynb`, sin ejecutar, cubre 4.1–5.3, entrena una sola vez y reutiliza la ejecución guardada. `publish_final_artifacts` copia modelo y métricas a las rutas que lee el dashboard.
+
+**Diagnóstico previo, solo CV en train oficial y bosque fijo (200 árboles, hoja 5), con variables nuevas:** 9 variables F1 macro 0,606 y recall 0,662; 17: 0,613 y 0,671; 25: 0,639 y 0,700; 41: 0,637 y 0,710; 46: 0,642 y 0,720. La propuesta de 25 se basa en la disponibilidad antes de publicar. Como estos folds son los mismos de la selección final, el valor de CV puede ser algo optimista.
+
+**No se hizo:** entrenamiento OFFICIAL, evaluación en test, aprobación de variables ni cambio de `ROLE2_INTEGRATION_APPROVED` (sigue en `False`).
+
+**Siguiente paso:** el grupo aprueba las variables y confirma el criterio; se completan `approval_status`, `agreement_date` y `agreement_reference`; se activa `ROLE2_INTEGRATION_APPROVED`; se ejecuta el cuaderno oficial una vez y se redacta 5.3. IA: Claude Code (Claude Opus 5.5), con revisión humana pendiente.

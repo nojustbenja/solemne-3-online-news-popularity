@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import hashlib
 import platform
+import shutil
 import time
 import uuid
 from datetime import date, datetime, timezone
@@ -131,6 +132,40 @@ def load_ratified_criterion(path: Path) -> dict[str, Any]:
     return criterion
 
 
+def load_variable_approval(path: Path) -> dict[str, Any]:
+    """Read the group's approved inputs; fail while the human decision is pending."""
+    approval = json.loads(Path(path).read_text(encoding="utf-8"))
+    if approval.get("approval_status") != "aprobado":
+        raise ValueError("Falta aprobación del grupo para las variables oficiales")
+    reference = approval.get("agreement_reference")
+    if not isinstance(reference, str) or not reference.strip():
+        raise ValueError("Falta referencia del acuerdo sobre las variables")
+    try:
+        approved_date = date.fromisoformat(approval.get("agreement_date"))
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Fecha de aprobación de variables ausente o inválida") from exc
+    if approved_date > date.today():
+        raise ValueError("Fecha de aprobación de variables futura")
+    references = {column: f"{group['availability']} Acuerdo {approved_date}: {reference.strip()}"
+                  for group in approval["groups"] for column in group["columns"]}
+    return {"columns": list(references), "references": references,
+            "use_new_features": approval["use_new_features"], "use_pca": approval["use_pca"]}
+
+
+def publish_final_artifacts(run_dir: Path, pipeline_path: Path = FINAL_PIPELINE_PATH,
+                            metrics_path: Path = METRICS_JSON_PATH) -> None:
+    """Copy one OFFICIAL run to the fixed paths that the dashboard reads."""
+    run_dir = Path(run_dir)
+    exported = json.loads((run_dir / "metrics.json").read_text(encoding="utf-8"))
+    if exported["mode"] != "OFFICIAL":
+        raise ValueError("Solo se publica una ejecución OFFICIAL")
+    flat = {"mode": exported["mode"], "execution_id": run_dir.name,
+            "selected_model": exported["selected_model"], **exported["test"]}
+    pipeline_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(run_dir / "pipeline_final.joblib", pipeline_path)
+    metrics_path.write_text(json.dumps(flat, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def validate_mode(mode: str, *, group_number: int | None = None,
                   official_sample: Path | None = None, preprocessor: Any = None,
                   success_criterion: dict | None = None,
@@ -197,6 +232,9 @@ def make_pipeline(columns: list[str], seed: int, estimator: Any = None,
         if columns != [entry["name"] for entry in feature_schema["features"]]:
             raise ValueError("Columnas y esquema no coinciden")
     prep = clone(preprocessor) if preprocessor is not None else SimpleImputer(strategy="median")
+    engineered = prep.get_params(deep=True).get("features__use_new_features")
+    if feature_schema is not None and engineered is not None and engineered != bool(feature_schema["derived_features"]):
+        raise ValueError("El esquema y el preprocesador no coinciden en use_new_features")
     random_states = {name: seed for name in prep.get_params(deep=True)
                      if name == "random_state" or name.endswith("__random_state")}
     if random_states:
@@ -401,9 +439,12 @@ def run_experiment(mode: str = "DEV", *, group_number: int | None = None,
                   "probability_positive": predictions[selected][1]}).to_csv(dest / "test_predictions.csv", index=False)
     pd.DataFrame({"source_row_id": train.index}).to_csv(dest / "train_row_ids.csv", index=False)
     from sklearn.inspection import permutation_importance
-    importance = permutation_importance(fitted[selected], X_test, y_test, n_repeats=3,
+    # Permuting one indicator alone creates impossible articles (two days, two channels),
+    # so inputs are validated once and the permutation applies to the remaining steps.
+    validated_test = fitted[selected].named_steps["validate"].transform(X_test)
+    importance = permutation_importance(fitted[selected][1:], validated_test, y_test, n_repeats=3,
                                         random_state=seed, scoring="f1_macro", n_jobs=1)
-    pd.DataFrame({"feature": present, "importance_mean": importance.importances_mean,
+    pd.DataFrame({"feature": validated_test.columns, "importance_mean": importance.importances_mean,
                   "importance_std": importance.importances_std}).sort_values("importance_mean", ascending=False).to_csv(dest / "feature_importance.csv", index=False)
     metadata = {"mode": mode, "execution_id": execution_id, "partition_method": plan["method"],
                 "provisional": mode == "DEV", "seed": seed, "selected_model": selected,

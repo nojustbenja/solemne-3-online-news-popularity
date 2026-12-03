@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "approval_status": "pendiente",
+  "agreement_date": null,
+  "agreement_reference": null,
+  "use_new_features": true,
+  "use_pca": false,
+  "groups": [
+    {
+      "name": "multimedia_y_palabras_clave",
+      "availability": "Conteos del borrador y sus metadatos en el CMS antes de publicar.",
+      "columns": ["num_imgs", "num_videos", "num_keywords"]
+    },
+    {
+      "name": "canal",
+      "availability": "Canal editorial asignado en el CMS antes de publicar.",
+      "columns": ["data_channel_is_lifestyle", "data_channel_is_entertainment", "data_channel_is_bus", "data_channel_is_socmed", "data_channel_is_tech", "data_channel_is_world"]
+    },
+    {
+      "name": "dia_programado",
+      "availability": "Fecha de publicación programada, fijada antes de decidir la promoción.",
+      "columns": ["weekday_is_monday", "weekday_is_tuesday", "weekday_is_wednesday", "weekday_is_thursday", "weekday_is_friday", "weekday_is_saturday", "weekday_is_sunday", "is_weekend"]
+    },
+    {
+      "name": "texto_y_enlaces",
+      "availability": "Conteos y proporciones calculables sobre el título y el borrador. El tokenizador original de UCI no está disponible, por lo que la equivalencia exacta no está demostrada.",
+      "columns": ["n_tokens_title", "n_tokens_content", "n_unique_tokens", "n_non_stop_words", "n_non_stop_unique_tokens", "num_hrefs", "num_self_hrefs", "average_token_length"]
+    }
+  ],
+  "excluded_groups": {
+    "kw_* y self_reference_*": "Estadísticas de compartidos históricos; no se demostró que existieran antes de publicar.",
+    "LDA_*": "No se pueden recalcular para una noticia nueva sin el modelo de temas original.",
+    "sentimiento_y_subjetividad": "Requieren el léxico y extractor originales, que no se distribuyen con los datos."
+  },
+  "human_responsibility": "La aprobación corresponde al grupo. Al aprobar: cambiar approval_status a 'aprobado' y completar agreement_date (AAAA-MM-DD) y agreement_reference."
+}
