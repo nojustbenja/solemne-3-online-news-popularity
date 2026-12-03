@@ -48,6 +48,47 @@ AI_FEATURE_DEFINITIONS = (
     },
 )
 
+_CHANNEL_COLUMNS = tuple(sorted(c for c in SAFE_ORIGINAL_FEATURES if c.startswith("data_channel_is_")))
+_DAY_COLUMNS = tuple(sorted(c for c in SAFE_ORIGINAL_FEATURES if c.startswith("weekday_is_")))
+_WORKDAY_COLUMNS = tuple(c for c in _DAY_COLUMNS if c not in {"weekday_is_saturday", "weekday_is_sunday"})
+_COUNT_COLUMNS = frozenset({
+    "n_tokens_title", "n_tokens_content", "num_hrefs", "num_self_hrefs",
+    "num_imgs", "num_videos", "num_keywords",
+})
+_NEGATIVE_POLARITY_COLUMNS = frozenset({
+    "avg_negative_polarity", "min_negative_polarity", "max_negative_polarity",
+})
+_SIGNED_POLARITY_COLUMNS = frozenset({"global_sentiment_polarity", "title_sentiment_polarity"})
+
+
+def _feature_domain(column: str) -> dict[str, Any]:
+    """Valid values by definition of each variable, not learned from the data."""
+    if column in _CHANNEL_COLUMNS or column in _DAY_COLUMNS or column == "is_weekend":
+        return {"type": "integer", "allowed_values": [0, 1]}
+    if column in _COUNT_COLUMNS:
+        return {"type": "integer", "minimum": 0}
+    if column == "average_token_length":
+        return {"type": "number", "minimum": 0}
+    if column in _NEGATIVE_POLARITY_COLUMNS:
+        return {"type": "number", "minimum": -1, "maximum": 0}
+    if column in _SIGNED_POLARITY_COLUMNS:
+        return {"type": "number", "minimum": -1, "maximum": 1}
+    return {"type": "number", "minimum": 0, "maximum": 1}
+
+
+def _active_groups(columns: Sequence[str]) -> list[dict[str, Any]]:
+    """Indicator combinations that a real article must satisfy."""
+    rules = (
+        (_CHANNEL_COLUMNS, 0, "Un artículo puede tener como máximo un canal"),
+        (_DAY_COLUMNS, 1, "Un artículo debe tener exactamente un día de publicación"),
+        (("is_weekend", *_WORKDAY_COLUMNS), 1, "is_weekend no coincide con el día de publicación"),
+    )
+    return [
+        {"columns": list(group), "min_active": low, "max_active": 1, "message": message}
+        for group, low, message in rules
+        if set(group) <= set(columns)
+    ]
+
 
 def _numeric_inputs(df: pd.DataFrame, columns: Sequence[str]) -> pd.DataFrame:
     if not isinstance(df, pd.DataFrame) or not df.columns.is_unique:
@@ -223,7 +264,7 @@ def build_feature_schema(
     feature_cols: Sequence[str],
     authorization_references: Mapping[str, str],
     *,
-    use_new_features: bool = True,
+    use_new_features: bool = False,
 ) -> dict[str, Any]:
     """Build a versioned input schema only when temporal approvals are supplied.
 
@@ -255,7 +296,7 @@ def build_feature_schema(
         "features": [
             {
                 "name": column,
-                "type": "number",
+                **_feature_domain(column),
                 "required": True,
                 "missing": "impute",
                 "temporal_authorized": True,
@@ -273,6 +314,7 @@ def build_feature_schema(
             "self_reference_*",
         ],
         "derived_features": list(AI_FEATURE_DEFINITIONS) if use_new_features else [],
+        "active_groups": _active_groups(columns),
     }
     validate_feature_schema(schema)
     return schema
