@@ -98,11 +98,11 @@ with tab_overview:
             title="Distribución de shares (muestra filtrada)",
             labels={"shares": "Cantidad de shares", "count": "Artículos"},
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
     else:
         st.warning(
             "Aún no existe `data/processed/sample_80.csv`. "
-            "Ejecutar `notebooks/01_comprension_datos.ipynb` (Rol 1) para generarla."
+            "Ejecutar `python scripts/make_official_sample.py` para generarla."
         )
 
 with tab_eval:
@@ -118,7 +118,7 @@ with tab_eval:
     else:
         st.warning(
             "Aún no existe `models/metrics.json`. "
-            "Ejecutar `notebooks/03_modelado_evaluacion.ipynb` (Rol 3) para generarlo."
+            "Ejecutar `notebooks/03_modelado_evaluacion_official.ipynb` (Rol 3) para generarlo."
         )
 
 with tab_predict:
@@ -126,7 +126,7 @@ with tab_predict:
     if not FINAL_PIPELINE_PATH.exists():
         st.warning(
             "Aún no existe `models/final_pipeline.joblib`. "
-            "Ejecutar `notebooks/03_modelado_evaluacion.ipynb` (Rol 3) para exportar el modelo."
+            "Ejecutar `notebooks/03_modelado_evaluacion_official.ipynb` (Rol 3) para exportar el modelo."
         )
     else:
         st.success("Modelo serializado detectado. Rol 4: conectar formulario/CSV y validación de errores.")
