@@ -139,3 +139,37 @@ Lo que falta es casi todo de las fases que no son datos ni modelado.
 2. Simon: modelo oficial con semilla 20 + exportar el joblib y las metricas.
 3. Carlita: publicar en Streamlit Cloud y completar 9.2, 9.3, 9.4 y 9.6.
 4. Benjamin: informe con 6 a 8.
+
+---
+
+## 7. Actualización post-merge (2026-12-03, main `98d819d`)
+
+La revisión de arriba era sobre `b5656ea`. Desde entonces se mergearon los PR #7 (docs de esta guía), #6 (`simon-rol3`: integración OFFICIAL fail-closed + cuaderno oficial + `VARIABLES_OFICIALES.json`) y #5 (dashboard Rol 4 + fixes del coordinador: métricas planas con fallback, hallazgo 9.6 con cifras, `streamlit>=1.49`). Verificado en main: `pytest tests -q` → **73 passed**; `make_official_sample.py` → 31.715 filas (SHA `082b4531…`); app con AppTest → 0 excepciones.
+
+**Nota de proceso:** el commit de docs originalmente llevaba firma de co-autoría de un agente; se reescribió el historial de main (force-with-lease) para dejarlo sin esa firma. No volver a firmar commits con agentes.
+
+### Estado estimado con la rúbrica S17: ≈ 61,25 / 100 (exigencia 60)
+
+| Bloque | Pts | Estado |
+| :--- | :---: | :--- |
+| 1. Problema (10) | 10 | verificado (nb 01 oficial) |
+| 2. Datos (15) | 15 | verificado (nb 01 oficial, muestra seed 20) |
+| 3. Preparación (15) | 15 | verificado (nb 02: PCA ≥80 % por fold, 3 variables IA con aporte, 3.6 sin cambios) |
+| 4. Modelado (15) | 11,25 | nivel 3 con DEV (semilla 7319); OFFICIAL bloqueado a propósito |
+| 5. Resultados (10) | 7,50 | nivel 3 con DEV; celda 5.3 del nb oficial pendiente |
+| 6. Logro y límites (7) | 0 | falta informe |
+| 7. Aplicación (7) | 0 | falta informe |
+| 8. Revisión IA (6) | 1,50 | falta registro formal 8.1–8.3 |
+| 9. Despliegue (15) | 1 | solo 9.5; sin URL pública 9.2/9.3/9.4/9.6 son 0 |
+
+### Plan de cierre (responsable → acción → desbloquea)
+
+1. **Vicente, Guille, Simón** → acuse "apruebo criterio y variables" en el issue #4 (Benjamín y Carlita ya lo hicieron). Desbloquea el entrenamiento OFFICIAL.
+2. **Simón/Benjamín** → tras los 5 acuses: completar fecha/referencia en `CRITERIO_EXITO.json` y `VARIABLES_OFICIALES.json`, `ROLE2_INTEGRATION_APPROVED=True`, ejecutar UNA vez `notebooks/03_modelado_evaluacion_official.ipynb` (semilla 20), `publish_final_artifacts`, verificar `models/final_pipeline.joblib` + `models/metrics.json` planos, completar celda 19 (5.3). Sube 4 y 5 a nivel 4 (+6,25) y genera los artefactos que el dashboard necesita.
+3. **Carlita (Rol 4)** → implementar 9.3 (formulario/Carga CSV con el pipeline) y 9.4 (validación robusta) en `app/app.py`; desplegar en Streamlit Community Cloud y registrar la URL pública (9.1). Sin URL, 9.2/9.3/9.4/9.6 = 0 (14 pts en juego).
+4. **Benjamín (Rol 5)** → informe final (6.1–8.3) sobre `docs/INFORME_ESTRUCTURA.md` con citas cuaderno+celda; coordinar video ≤10 min (≥1 min por integrante).
+5. **Todo el equipo** → video de presentación y entrega final.
+
+### Pendiente de deploy
+
+`.gitignore` excluye `models/**/*.joblib` pero no `models/metrics.json`: decidir cómo llegan ambos artefactos a Streamlit Cloud (joblib no viaja por git).
