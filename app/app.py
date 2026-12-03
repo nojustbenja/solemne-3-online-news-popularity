@@ -50,8 +50,13 @@ with tab_overview:
     st.markdown(
         "Explora cómo se distribuyen los shares según el día de publicación. "
         "Usa el límite para ajustar el rango del gráfico y el selector para "
-        "comparar fines de semana con días hábiles. Los patrones son descriptivos "
-        "y no demuestran que el día cause una mayor difusión."
+        "comparar fines de semana con días hábiles.\n\n"
+        "**Hallazgo (muestra oficial, 31.715 artículos):** los artículos de fin de "
+        "semana son populares (`shares >= 1.400`) en el **71,4 %** de los casos, frente "
+        "al **50,7 %** en día de semana; la mediana de shares es 1.900 vs 1.400. "
+        "**Implicación para la decisión editorial:** conviene priorizar la publicación "
+        "o la promoción en fin de semana; para un artículo concreto, la pestaña 2 "
+        "informa la predicción del modelo. Patrón descriptivo, no causal."
     )
 
     if SAMPLE_80_PATH.exists():
@@ -109,6 +114,18 @@ with tab_eval:
     st.subheader("Métricas del modelo elegido sobre conjunto de prueba")
     if METRICS_JSON_PATH.exists():
         metrics = json.loads(METRICS_JSON_PATH.read_text(encoding="utf-8"))
+        if isinstance(metrics.get("test"), dict):
+            metrics = {k: v for k, v in metrics.items() if k != "test"} | metrics["test"]
+        faltan = [
+            k
+            for k in ("precision_pos", "recall_pos", "f1_pos", "roc_auc")
+            if k not in metrics
+        ]
+        if faltan:
+            st.warning(
+                f"`models/metrics.json` no trae las claves planas {faltan}. "
+                "Publicar con `publish_final_artifacts` (Rol 3), que las aplana."
+            )
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Precision (Popular)", f"{metrics.get('precision_pos', 0):.3f}")
         c2.metric("Recall (Popular)", f"{metrics.get('recall_pos', 0):.3f}")
