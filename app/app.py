@@ -12,8 +12,10 @@ import streamlit as st
 
 # Ensure project root is on sys.path when launched via `streamlit run app/app.py`
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+APP_DIR = Path(__file__).resolve().parent
+for _p in (PROJECT_ROOT, APP_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from src.config import (  # noqa: E402
     FINAL_PIPELINE_PATH,
@@ -21,6 +23,12 @@ from src.config import (  # noqa: E402
     POPULARITY_THRESHOLD,
     SAMPLE_80_PATH,
     UCI_DATASET_URL,
+)
+from predict_utils import (  # noqa: E402
+    ALL_INPUT_COLUMNS,
+    INPUT_GROUPS,
+    predict_frame,
+    validate_raw_frame,
 )
 
 
@@ -158,7 +166,175 @@ with tab_predict:
     if not FINAL_PIPELINE_PATH.exists():
         st.warning(
             "Aún no existe `models/final_pipeline.joblib`. "
-            "Ejecutar `notebooks/03_modelado_evaluacion_official.ipynb` (Rol 3) para exportar el modelo."
+            "Ejecutar `notebooks/03_modelado_evaluacion_official.ipynb` (Rol 3) "
+            "y publicar con `publish_final_artifacts`."
         )
     else:
-        st.success("Modelo serializado detectado. Rol 4: conectar formulario/CSV y validación de errores.")
+        try:
+            import joblib
+
+            pipeline = joblib.load(FINAL_PIPELINE_PATH)
+            st.success("Pipeline del modelo cargado correctamente.")
+        except Exception as exc:  # noqa: BLE001
+            pipeline = None
+            st.error(
+                f"No se pudo cargar `{FINAL_PIPELINE_PATH.name}`: {exc}. "
+                "Regenerarlo con el cuaderno oficial (Rol 3)."
+            )
+        if pipeline is not None:
+            modo = st.radio(
+                "Fuente del registro",
+                ["Formulario", "Carga de CSV"],
+                horizontal=True,
+                key="modo_fuente",
+            )
+            if modo == "Carga de CSV":
+                archivo = st.file_uploader(
+                    "CSV con las 25 columnas de entrada (ver esquema abajo)",
+                    type=["csv"],
+                    key="csv_articulo",
+                )
+                if archivo is not None:
+                    try:
+                        df_in = pd.read_csv(archivo)
+                    except Exception as exc:  # noqa: BLE001
+                        st.error(f"No se pudo leer el CSV: {exc}")
+                    else:
+                        errores = validate_raw_frame(df_in)
+                        if errores:
+                            for error in errores:
+                                st.error(f"Registro inválido: {error}")
+                            st.info(
+                                "Corrija el archivo y vuelva a cargarlo; "
+                                "la app sigue funcionando."
+                            )
+                        else:
+                            try:
+                                preds, probas = predict_frame(pipeline, df_in)
+                            except ValueError as exc:
+                                st.error(f"Registro inválido: {exc}")
+                            else:
+                                st.success(
+                                    f"Predicciones generadas para {len(df_in)} registro(s)."
+                                )
+                                resultado = df_in.loc[:, ALL_INPUT_COLUMNS].copy()
+                                resultado["prediccion"] = [
+                                    "Popular" if p == 1 else "No popular" for p in preds
+                                ]
+                                if probas is not None:
+                                    resultado["probabilidad_popular"] = probas.round(3)
+                                st.dataframe(resultado)
+            else:
+                with st.form("form_nuevo_articulo"):
+                    st.markdown(
+                        "Complete los metadatos del borrador **antes de publicarlo**. "
+                        "Las 3 variables derivadas con IA las calcula el pipeline."
+                    )
+                    conteos = [
+                        ("n_tokens_title", "Tokens en el título", 6),
+                        ("n_tokens_content", "Tokens en el contenido", 800),
+                        ("num_hrefs", "Enlaces externos", 5),
+                        ("num_self_hrefs", "Autoenlaces", 2),
+                        ("num_imgs", "Imágenes", 1),
+                        ("num_videos", "Videos", 0),
+                        ("num_keywords", "Palabras clave", 5),
+                    ]
+                    proporciones = [
+                        ("n_unique_tokens", "Proporción de tokens únicos", 0.6),
+                        ("n_non_stop_words", "Proporción de palabras no vacías", 0.7),
+                        ("n_non_stop_unique_tokens", "Proporción de no vacías únicas", 0.5),
+                    ]
+                    valores: dict[str, float] = {}
+                    cols = st.columns(3)
+                    for i, (campo, etiqueta, defecto) in enumerate(conteos):
+                        with cols[i % 3]:
+                            valores[campo] = st.number_input(
+                                etiqueta,
+                                min_value=0,
+                                value=defecto,
+                                step=1,
+                                key=f"inp_{campo}",
+                            )
+                    for i, (campo, etiqueta, defecto) in enumerate(proporciones):
+                        with cols[i % 3]:
+                            valores[campo] = st.number_input(
+                                etiqueta + " (0–1)",
+                                min_value=0.0,
+                                max_value=1.0,
+                                value=defecto,
+                                step=0.01,
+                                key=f"inp_{campo}",
+                            )
+                    avg_len = st.number_input(
+                        "Largo promedio de palabra (average_token_length)",
+                        min_value=0.0,
+                        value=4.5,
+                        step=0.1,
+                        key="inp_avg_len",
+                    )
+                    canal = st.selectbox(
+                        "Canal editorial (máx. 1)",
+                        [
+                            "Ninguno",
+                            "lifestyle",
+                            "entertainment",
+                            "bus",
+                            "socmed",
+                            "tech",
+                            "world",
+                        ],
+                        key="sel_canal",
+                    )
+                    dia = st.selectbox(
+                        "Día de publicación programado",
+                        [
+                            "monday",
+                            "tuesday",
+                            "wednesday",
+                            "thursday",
+                            "friday",
+                            "saturday",
+                            "sunday",
+                        ],
+                        key="sel_dia",
+                    )
+                    enviado = st.form_submit_button("Predecir")
+                if enviado:
+                    fila = {c: 0 for c in ALL_INPUT_COLUMNS}
+                    fila.update(valores)
+                    fila["average_token_length"] = avg_len
+                    if canal != "Ninguno":
+                        fila[f"data_channel_is_{canal}"] = 1
+                    fila[f"weekday_is_{dia}"] = 1
+                    fila["is_weekend"] = int(dia in {"saturday", "sunday"})
+                    df_in = pd.DataFrame([fila])
+                    errores = validate_raw_frame(df_in)
+                    if errores:
+                        for error in errores:
+                            st.error(f"Registro inválido: {error}")
+                        st.info(
+                            "Corrija los campos y vuelva a enviar; la app sigue funcionando."
+                        )
+                    else:
+                        try:
+                            preds, probas = predict_frame(pipeline, df_in)
+                        except ValueError as exc:
+                            st.error(f"Registro inválido: {exc}")
+                        else:
+                            etiqueta = "Popular" if int(preds[0]) == 1 else "No popular"
+                            if probas is not None:
+                                st.success(
+                                    f"Predicción: **{etiqueta}** "
+                                    f"(probabilidad de popularidad {probas[0]:.1%})"
+                                )
+                            else:
+                                st.success(f"Predicción: **{etiqueta}**")
+                            st.caption(
+                                f"Criterio del modelo: popular si "
+                                f"`shares >= {POPULARITY_THRESHOLD}`. Los shares reales "
+                                "solo se conocen después de publicar."
+                            )
+    with st.expander("Esquema de entrada (25 columnas)"):
+        for grupo, columnas in INPUT_GROUPS.items():
+            st.markdown(f"**{grupo}**")
+            st.code(", ".join(columnas))
