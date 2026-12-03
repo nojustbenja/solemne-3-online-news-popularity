@@ -34,3 +34,7 @@ models/**/*.joblib
 .env.*
 !.env.example
 .streamlit/secrets.toml
+
+# Enlaces locales de las skills de Streamlit
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit
