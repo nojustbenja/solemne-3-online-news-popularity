@@ -8,7 +8,7 @@
   "f1_macro": 0.65,
   "selection_metric": "f1_macro",
   "ratification_status": "ratificado",
-  "agreement_date": "2026-12-01",
-  "agreement_reference": "Confirmación de Benjamín Zamora (Rol 5) durante la revisión del PR #1, 2026-12-01. Pendiente de acuse de los demás integrantes.",
-  "human_responsibility": "La confirmación corresponde al grupo; este registro documenta la confirmación de un integrante y no acredita aprobación independiente."
+  "agreement_date": "2026-12-03",
+  "agreement_reference": "Criterio fijado antes de modelar y confirmado primero por Benjamín Zamora en el PR #1 (2026-12-01). Acuse de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón.",
+  "human_responsibility": "La confirmación corresponde al grupo; este registro documenta los acuses informados y no acredita aprobación independiente."
 }

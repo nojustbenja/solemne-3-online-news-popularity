@@ -1,0 +1,99 @@
+{
+  "mode": "OFFICIAL",
+  "provisional": false,
+  "excluded": [
+    "shares",
+    "is_popular",
+    "url",
+    "timedelta",
+    "kw_*",
+    "self_reference_*",
+    "identificadores"
+  ],
+  "allowed": [
+    "num_imgs",
+    "num_videos",
+    "num_keywords",
+    "data_channel_is_lifestyle",
+    "data_channel_is_entertainment",
+    "data_channel_is_bus",
+    "data_channel_is_socmed",
+    "data_channel_is_tech",
+    "data_channel_is_world",
+    "weekday_is_monday",
+    "weekday_is_tuesday",
+    "weekday_is_wednesday",
+    "weekday_is_thursday",
+    "weekday_is_friday",
+    "weekday_is_saturday",
+    "weekday_is_sunday",
+    "is_weekend",
+    "n_tokens_title",
+    "n_tokens_content",
+    "n_unique_tokens",
+    "n_non_stop_words",
+    "n_non_stop_unique_tokens",
+    "num_hrefs",
+    "num_self_hrefs",
+    "average_token_length"
+  ],
+  "group_policy": "normalized_url_or_unique_source_id_v1",
+  "shared_row_ids": 0,
+  "shared_duplicate_groups": 0,
+  "group_split": false,
+  "group_cv": false,
+  "url_check": "verificada",
+  "test_fraction": 0.300015765410689,
+  "questions": {
+    "objetivo_o_futuro_en_X": {
+      "respuesta": "No",
+      "evidencia": [
+        "num_imgs",
+        "num_videos",
+        "num_keywords",
+        "data_channel_is_lifestyle",
+        "data_channel_is_entertainment",
+        "data_channel_is_bus",
+        "data_channel_is_socmed",
+        "data_channel_is_tech",
+        "data_channel_is_world",
+        "weekday_is_monday",
+        "weekday_is_tuesday",
+        "weekday_is_wednesday",
+        "weekday_is_thursday",
+        "weekday_is_friday",
+        "weekday_is_saturday",
+        "weekday_is_sunday",
+        "is_weekend",
+        "n_tokens_title",
+        "n_tokens_content",
+        "n_unique_tokens",
+        "n_non_stop_words",
+        "n_non_stop_unique_tokens",
+        "num_hrefs",
+        "num_self_hrefs",
+        "average_token_length"
+      ],
+      "accion": "lista permitida"
+    },
+    "preprocesamiento_fuera_de_folds": {
+      "respuesta": "No",
+      "evidencia": "Pipeline se clona y ajusta dentro de cada fold",
+      "accion": "mantener dentro del Pipeline"
+    },
+    "duplicados_verificados_cruzan_train_test": {
+      "respuesta": "No",
+      "evidencia": "grupos por URL normalizada; ID original si no existe URL",
+      "accion": "separación por grupos"
+    },
+    "disponibilidad_temporal_y_reproduccion_confirmada": {
+      "respuesta": "Pendiente",
+      "evidencia": "no se dispone del proceso editorial original",
+      "accion": "confirmar definiciones y extracción antes de uso oficial"
+    }
+  },
+  "limitations": [
+    "URLs distintas no prueban textos distintos",
+    "La auditoría no demuestra disponibilidad editorial real"
+  ]
+}
