@@ -19,10 +19,10 @@ from src.config import (  # noqa: E402
     FINAL_PIPELINE_PATH,
     METRICS_JSON_PATH,
     POPULARITY_THRESHOLD,
+    SAMPLE_80_PATH,
     UCI_DATASET_URL,
 )
 
-SAMPLE_80_PATH = PROJECT_ROOT / "data" / "processed" / "official" / "sample_80.csv"
 
 st.set_page_config(
     page_title="Online News Popularity — Solemne III",
@@ -114,6 +114,21 @@ with tab_eval:
         c2.metric("Recall (Popular)", f"{metrics.get('recall_pos', 0):.3f}")
         c3.metric("F1 (Popular)", f"{metrics.get('f1_pos', 0):.3f}")
         c4.metric("ROC-AUC", f"{metrics.get('roc_auc', 0):.3f}")
+        nombres = ["Precision", "Recall", "F1", "ROC-AUC"]
+        valores = [
+            metrics.get("precision_pos", 0),
+            metrics.get("recall_pos", 0),
+            metrics.get("f1_pos", 0),
+            metrics.get("roc_auc", 0),
+        ]
+        fig_metrics = px.bar(
+            x=nombres,
+            y=valores,
+            labels={"x": "Métrica", "y": "Valor"},
+            title="Métricas del modelo en el conjunto de prueba",
+        )
+        fig_metrics.update_yaxes(range=[0, 1])
+        st.plotly_chart(fig_metrics, width="stretch")
         st.json(metrics)
     else:
         st.warning(
