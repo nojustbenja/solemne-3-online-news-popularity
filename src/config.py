@@ -32,8 +32,8 @@ GROUP_NUMBER_CONFIRMED = True
 SEED = GROUP_NUMBER
 OFFICIAL_SEED = GROUP_NUMBER
 DEV_SEED = 7319  # Solo para reproducir los resultados DEV históricos.
-# No activar hasta revisión y aceptación humana de la integración real del Rol 2.
-ROLE2_INTEGRATION_APPROVED = False
+# Activado tras revisar la integración del Rol 2 y con la aprobación del grupo (issue #4, 2026-12-03).
+ROLE2_INTEGRATION_APPROVED = True
 
 # Sampling & target configuration
 SAMPLE_FRACTION = 0.80

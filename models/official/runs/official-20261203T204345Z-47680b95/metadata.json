@@ -1,0 +1,65 @@
+{
+  "mode": "OFFICIAL",
+  "execution_id": "official-20261203T204345Z-47680b95",
+  "partition_method": "stratified_70_30",
+  "provisional": false,
+  "seed": 20,
+  "selected_model": "Random Forest",
+  "selected_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 10,
+    "max_features": 0.5,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 20,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "search_best_parameters": {
+    "model__n_estimators": 200,
+    "model__min_samples_leaf": 2,
+    "model__max_features": 0.5,
+    "model__max_depth": 10,
+    "model__class_weight": "balanced"
+  },
+  "cv_selection": [
+    {
+      "model": "Dummy",
+      "mean_f1_macro": 0.3479410187216582,
+      "std_f1_macro": 3.830121185810498e-05
+    },
+    {
+      "model": "Decision Tree",
+      "mean_f1_macro": 0.6273094817780389,
+      "std_f1_macro": 0.006447550274161824
+    },
+    {
+      "model": "Random Forest",
+      "mean_f1_macro": 0.6395425088012231,
+      "std_f1_macro": 0.0072897766179571616
+    }
+  ],
+  "python": "3.12.4",
+  "pandas": "3.1.0",
+  "numpy": "2.5.5",
+  "scikit_learn": "1.9.1",
+  "sample_sha256": "082b4531c792e5742c5e01676ec4572da7444277db6cba76fdfc1b3053a95c38",
+  "source_sha256": "b66d9088632308cc27fa35af847650d174a5a50503987c4e511de94a99d1c218",
+  "popularity_threshold": 1400,
+  "decision_threshold": 0.5,
+  "train_rows": 22200,
+  "test_rows": 9515,
+  "trained_at_utc": "2026-12-03T20:43:53.076377+00:00",
+  "schema_version": "rol2-v1"
+}

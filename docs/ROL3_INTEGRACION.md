@@ -1,5 +1,7 @@
 # Contrato de integración Rol 3 (provisional)
 
+> **Actualización 2026-12-03:** el entrenamiento OFFICIAL ya se ejecutó con aprobación del grupo. Los avisos de «pendiente» o «no ejecutar» de este documento son históricos; el estado vigente está en `ROL3_ESTADO.md`, iteración 7.
+
 Ampliación 2026-12-01: los roles 1 y 3 se desarrollan conjuntamente en esta rama local; Rol 2 conserva la responsabilidad de preprocesamiento definitivo y PCA. Existe una muestra oficial del grupo 20 para Rol 1, pero todos los resultados de modelado disponibles siguen siendo DEV; el criterio anterior al modelado sigue pendiente de ratificación grupal.
 
 **Iteración 4:** el control valida grupo 20, muestra/manifiesto, criterio registrado y preprocesador clonable; rechaza DEV y sus copias. `run_experiment` añade un bloqueo explícito `ROLE2_INTEGRATION_APPROVED = False`, independiente del criterio, mientras no se revise la integración real de Rol 2. El esquema configurable admite campos adicionales aprobados y política explícita de nulos. **No ejecutar entrenamiento OFFICIAL:** el criterio real sigue pendiente y aún no se han entregado ni revisado las transformaciones del Rol 2. Un booleano, los hashes y un registro local no autentican independientemente la procedencia, el contrato ni el acuerdo humano.

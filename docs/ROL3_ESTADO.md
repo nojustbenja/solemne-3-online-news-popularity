@@ -81,3 +81,25 @@ Se revisó `feat/rol-2-preparacion` (commit `5ff257c`) en una copia aislada: 51 
 **No se hizo:** entrenamiento OFFICIAL, evaluación en test, aprobación de variables ni cambio de `ROLE2_INTEGRATION_APPROVED` (sigue en `False`).
 
 **Siguiente paso:** el grupo aprueba las variables y confirma el criterio; se completan `approval_status`, `agreement_date` y `agreement_reference`; se activa `ROLE2_INTEGRATION_APPROVED`; se ejecuta el cuaderno oficial una vez y se redacta 5.3. IA: Claude Code (Claude Opus 5.5), con revisión humana pendiente.
+
+## Iteración 7 — entrenamiento oficial (2026-12-03)
+
+**Aprobación:** el grupo aprobó el criterio y las 25 variables. Benjamín y Carlita lo registraron en el issue #4; Vicente, Guille y Simón, por el WhatsApp del grupo el 2026-12-03, según informó Simón. Con eso se activó `ROLE2_INTEGRATION_APPROVED`.
+
+**Ejecución:** `notebooks/03_modelado_evaluacion_official.ipynb` se ejecutó una sola vez, sin errores (221 s). ID `official-20261203T204345Z-47680b95`, semilla 20, 22.200 filas de entrenamiento y 9.515 de prueba, partición estratificada 70/30, 0 IDs y 0 URL compartidos. Muestra SHA-256 `082b4531c792e5742c5e01676ec4572da7444277db6cba76fdfc1b3053a95c38`.
+
+| Modelo | F1 macro CV | F1 macro prueba | Recall popular prueba | ROC-AUC prueba |
+|---|---:|---:|---:|---:|
+| Dummy | 0,3479 | 0,3479 | 1,0000 | 0,5000 |
+| Árbol de decisión | 0,6273 | 0,6330 | 0,6610 | 0,6623 |
+| **Bosque aleatorio (elegido por CV)** | 0,6395 | 0,6485 | 0,6791 | 0,6925 |
+
+Hiperparámetros elegidos: 200 árboles, `max_depth` 10, `min_samples_leaf` 2, `max_features` 0,5 y `class_weight` balanced. Matriz de confusión: `[[2741, 1697], [1629, 3448]]`.
+
+**Criterio de éxito: no cumplido.** F1 macro 0,6485 < 0,65 y recall popular 0,6791 < 0,70. No redondear 0,6485 a 0,65 para declararlo cumplido. La prueba ya se usó: no se debe reajustar modelo, umbral ni variables con esta partición.
+
+**Verificación independiente:** F1 macro, recall y matriz recalculados desde `test_predictions.csv` coinciden con `metrics.json`; el modelo exportado reproduce las 9.515 predicciones y probabilidades. El dashboard carga el modelo y las métricas sin excepciones.
+
+**Celdas para citar** (cuaderno 03 oficial, numeradas desde 1): 4.1 celda 2; 4.2 celda 3; 4.3 celdas 5–6; 4.4 celdas 7–8; 4.5 celdas 9–10; 4.6 celdas 11–12; 5.1 celdas 13–14; 5.2 celdas 15–16; 5.3 celdas 17–19. Después de ejecutar solo se editó texto: el párrafo 5.3 (celda 19) y una aclaración en 4.5 (celda 9).
+
+**Entregado:** `models/final_pipeline.joblib` (3,7 MB), `models/metrics.json` y evidencia en `models/official/runs/`. El `.joblib` está en `.gitignore`; para que llegue a Streamlit Cloud hay que agregarlo con `git add -f`.
