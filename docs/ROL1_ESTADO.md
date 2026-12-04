@@ -24,3 +24,7 @@ Integridad: se contrastaron 28 archivos previos de `data/processed/dev/` y `mode
 ## Iteración 5 — consolidación local
 
 Suite completa tras incorporar el bloqueo de Rol 2: `TMPDIR="$HOME/.hermes/cache/scratch" MPLCONFIGDIR="$HOME/.hermes/cache/scratch/matplotlib" .venv/bin/python -m pytest tests -q` → **45 aprobadas, una advertencia** esperada de scikit-learn por clase única. Pruebas con fixtures artificiales, sin reentrenar modelos del proyecto ni ejecutar notebooks. Manifiesto y copia ejecutada del notebook oficial conservados; muestras CSV reproducibles y modelo binario DEV permanecen en disco, excluidos de Git. Criterio humano y preparación definitiva de Rol 2 pendientes; no hay entrenamiento oficial de Rol 3.
+
+## Cierre
+
+Criterio de éxito ratificado el 2026-12-03 (`docs/CRITERIO_EXITO.json`: recall clase popular ≥ 0,70 y F1 macro ≥ 0,65). El entrenamiento oficial se ejecutó una vez (run `official-20261203T204345Z-47680b95`, Random Forest, semilla 20): F1 macro 0,65 y recall clase popular 0,68 en test; el criterio no se alcanzó y el resultado se informa sin reajustes. La descarga del dataset regenera `OnlineNewsPopularity.names` con `python -m src.data_loader`.
