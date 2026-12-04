@@ -9,31 +9,56 @@ Proyecto grupal de **Introducción a la Ciencia de Datos (Semana 17, Universidad
 
 ---
 
+## Resultados del modelo oficial
+
+Entrenamiento oficial del grupo 20 (run `official-20261203T204345Z-47680b95`, semilla 20, Random Forest), ejecutado en `notebooks/03_modelado_evaluacion_official.ipynb`:
+
+| Métrica (test) | Valor |
+| :--- | :--- |
+| F1 macro | 0,6485 |
+| Recall clase popular | 0,6791 |
+
+El criterio de éxito de [`docs/CRITERIO_EXITO.json`](docs/CRITERIO_EXITO.json) (recall clase popular ≥ 0,70 y F1 macro ≥ 0,65) **no se alcanzó**. El resultado se informa tal cual, sin reajustar la partición ni el umbral.
+
+---
+
 ## Estructura del repositorio
 
 ```text
 solemne-3/
 ├── app/
-│   └── app.py                          # Dashboard interactivo (Streamlit + Plotly)
+│   ├── app.py                          # Dashboard interactivo (Streamlit + Plotly)
+│   └── predict_utils.py                # Carga del pipeline y predicción para la app
 ├── data/
 │   ├── raw/                            # Dataset UCI original (descargado por script)
-│   └── processed/                      # Muestra estratificada 80% y splits train/test
-├── docs/
-│   ├── DIVISION_TRABAJO.md             # Reparto de tareas para 5 integrantes y flujo Git
-│   └── INFORME_ESTRUCTURA.md           # Plantilla del informe (máx. 5 págs + anexos)
-├── models/                             # Pipeline final serializado y metrics.json
+│   └── processed/                      # Muestras, EDA y splits (official = entrega, dev = historial)
+├── docs/                               # Documentación de estado, metodología y criterios
+├── models/                             # Artefactos: models/final_pipeline.joblib (versionado) y runs oficiales
 ├── notebooks/
-│   ├── 01_comprension_datos.ipynb      # Fases 1 y 2 (EDA + muestra 80%)
-│   ├── 02_preparacion_datos.ipynb      # Fase 3 (Limpieza, PCA, Features IA)
-│   └── 03_modelado_evaluacion.ipynb    # Fases 4 y 5 (Baseline, Alternativo, Evaluación)
+│   ├── 01_comprension_datos_official.ipynb   # Fases 1 y 2 — OFICIAL (entrega)
+│   ├── 02_preparacion_datos.ipynb            # Fase 3 — OFICIAL (entrega)
+│   ├── 03_modelado_evaluacion_official.ipynb # Fases 4 y 5 — OFICIAL (entrega)
+│   ├── 01_comprension_datos.ipynb            # Historial DEV (semilla 7319), no es entrega
+│   └── 03_modelado_evaluacion.ipynb          # Historial DEV (semilla 7319), no es entrega
+├── scripts/
+│   ├── make_official_sample.py         # Muestra oficial estratificada (semilla 20)
+│   └── make_dashboard_data.py          # Genera data/processed/official/dashboard_shares.csv
 ├── src/
 │   ├── config.py                       # Semilla, rutas y constantes globales
 │   ├── data_loader.py                  # Descarga y carga reproducible desde UCI
+│   ├── data_understanding.py           # EDA y tablas descriptivas
+│   ├── feature_schema.py               # Esquema de variables del modelo
 │   ├── preprocessing.py                # Transformaciones y pipeline sin fuga de datos
-│   └── modeling.py                     # Entrenamiento, validación y exportación
-├── requirements.txt                    # Dependencias Python
+│   ├── sampling.py                     # Verificación de la muestra oficial
+│   ├── modeling.py                     # Entrenamiento, validación y exportación
+│   └── modeling_traceability.py        # Trazabilidad y auditoría de ejecuciones
+├── tests/                              # Pruebas automatizadas (pytest)
+├── requirements.txt                    # Dependencias de ejecución del dashboard
+├── requirements-dev.txt                # Dependencias de desarrollo (cuadernos, scripts y tests)
 └── README.md
 ```
+
+Los cuadernos con sufijo `_official` (y `02_preparacion_datos.ipynb`) son la entrega. Los cuadernos DEV, `models/dev/` y `data/processed/dev/` conservan el historial provisional con semilla 7319 y no constituyen entrega.
 
 ---
 
@@ -47,8 +72,10 @@ cd solemne-3-online-news-popularity
 
 python3 -m venv .venv
 source .venv/bin/activate  # En Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
+
+`requirements-dev.txt` incluye lo del dashboard más Jupyter, pytest y utilidades de red; es lo que se necesita para reproducir cuadernos y tests en local. Para solo ejecutar el dashboard basta `requirements.txt`.
 
 ### 2. Descargar el dataset UCI
 
@@ -56,7 +83,7 @@ pip install -r requirements.txt
 python -m src.data_loader
 ```
 
-Esto descarga y extrae `data/raw/OnlineNewsPopularity.csv` automáticamente desde el repositorio UCI.
+Esto descarga y extrae `data/raw/OnlineNewsPopularity.csv` (y su `.names`) automáticamente desde el repositorio UCI.
 
 ### 3. Generar la muestra oficial (80 %, semilla 20)
 
@@ -66,20 +93,40 @@ python scripts/make_official_sample.py
 
 `data/processed/official/sample_80.csv` no se versiona en Git. El script lo regenera de forma idéntica y lo verifica contra `sample_manifest.json` (31.715 filas).
 
-### 4. Ejecutar los cuadernos en orden
+### 4. Ejecutar los cuadernos oficiales en orden
 
 Abrir Jupyter (`jupyter lab` o VS Code) y ejecutar de principio a fin:
-1. `notebooks/01_comprension_datos.ipynb`
-2. `notebooks/02_preparacion_datos.ipynb`
-3. `notebooks/03_modelado_evaluacion.ipynb`
 
-### 5. Levantar el dashboard interactivo localmente
+1. `notebooks/01_comprension_datos_official.ipynb`
+2. `notebooks/02_preparacion_datos.ipynb`
+3. `notebooks/03_modelado_evaluacion_official.ipynb`
+
+### 5. Generar los datos del dashboard
+
+```bash
+python scripts/make_dashboard_data.py
+```
+
+Genera `data/processed/official/dashboard_shares.csv` (versionado) a partir de la muestra oficial.
+
+### 6. Levantar el dashboard interactivo localmente
 
 ```bash
 streamlit run app/app.py
 ```
 
 La aplicación quedará disponible en `http://localhost:8501`.
+
+---
+
+## Despliegue (Streamlit Community Cloud)
+
+- **Repositorio:** `https://github.com/nojustbenja/solemne-3-online-news-popularity`
+- **Main file:** `app/app.py`
+- **Python version:** 3.12 (configurar 3.12 en "Advanced settings"; el pickle del modelo requiere numpy ≥ 2)
+- **Requirements file:** `requirements.txt`
+
+URL pública: _pendiente_
 
 ---
 
