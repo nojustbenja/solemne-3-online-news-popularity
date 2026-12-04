@@ -1,5 +1,7 @@
 # Decisiones metodológicas y técnicas — Iteración 4
 
+> Registro histórico, escrito antes del entrenamiento oficial. Los "pendientes" de abajo ya se resolvieron: el criterio se ratificó el 2026-12-03 (`docs/CRITERIO_EXITO.json`), las variables se aprobaron el mismo día (`docs/VARIABLES_OFICIALES.json`) y el entrenamiento oficial está en `notebooks/03_modelado_evaluacion_official.ipynb`.
+
 ## 1. Grupo y muestreo oficial
 
 - **Problema:** el grupo era desconocido y la muestra DEV (semilla 7319) podía presentarse erróneamente como oficial.
