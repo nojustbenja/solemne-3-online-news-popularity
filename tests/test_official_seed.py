@@ -159,3 +159,102 @@ def test_src_no_permite_aleatoriedad_sin_semilla():
             if patron_np_random.search(linea) and not patron_np_random_sembrado.search(linea):
                 hallazgos.append(f"{ruta.name}:{numero} np.random sin semilla -> {linea.strip()}")
     assert not hallazgos, "Aleatoriedad sin semilla en src/:\n" + "\n".join(hallazgos)
+
+
+# --- Cableado de la semilla dentro de run_experiment -------------------------
+# Revisión del PR #13: los tests anteriores no detectaban que run_experiment
+# pasara DEV_SEED (o un literal) a la partición, al RandomForest o a la
+# importancia por permutación. Estos dos tests cubren ese hueco.
+
+import ast  # noqa: E402
+
+ARCHIVOS_CON_SEMILLA = ("modeling.py", "modeling_traceability.py", "sampling.py", "data_understanding.py")
+
+
+def test_todo_random_state_del_camino_de_modelado_recibe_la_variable_seed():
+    """Cada random_state=... en estos módulos debe ser exactamente la variable `seed`.
+
+    Detecta random_state=None, random_state=DEV_SEED, random_state=7319, etc.
+    """
+    hallazgos = []
+    for nombre in ARCHIVOS_CON_SEMILLA:
+        ruta = config.PROJECT_ROOT / "src" / nombre
+        for nodo in ast.walk(ast.parse(ruta.read_text(encoding="utf-8"))):
+            if isinstance(nodo, ast.keyword) and nodo.arg == "random_state":
+                if not (isinstance(nodo.value, ast.Name) and nodo.value.id == "seed"):
+                    hallazgos.append(f"{nombre}:{nodo.value.lineno} random_state={ast.unparse(nodo.value)}")
+    assert not hallazgos, "random_state que no es `seed`:\n" + "\n".join(hallazgos)
+
+
+def test_run_experiment_no_usa_dev_seed_ni_literales_de_semilla():
+    """Dentro de run_experiment la única semilla es la que devuelve validate_mode.
+
+    Detecta, por ejemplo, create_partition_plan(sample, DEV_SEED, ...) o
+    permutation_importance(..., random_state=DEV_SEED).
+    """
+    arbol = ast.parse((config.PROJECT_ROOT / "src" / "modeling.py").read_text(encoding="utf-8"))
+    funcion = next(n for n in arbol.body if isinstance(n, ast.FunctionDef) and n.name == "run_experiment")
+    hallazgos = [f"modeling.py:{n.lineno} {ast.unparse(n)}" for n in ast.walk(funcion)
+                 if (isinstance(n, ast.Name) and n.id in {"DEV_SEED", "SEED", "OFFICIAL_SEED"})
+                 # 20 también es un hiperparámetro (max_depth, n_estimators), así que solo
+                 # se busca el literal de la semilla DEV.
+                 or (isinstance(n, ast.Constant) and n.value == config.DEV_SEED)]
+    assert not hallazgos, "run_experiment usa una semilla distinta de `seed`:\n" + "\n".join(hallazgos)
+    # La semilla de run_experiment sale de validate_mode, y en OFFICIAL vale 20.
+    asignaciones = [n for n in ast.walk(funcion) if isinstance(n, ast.Assign)
+                    and any(isinstance(t, ast.Name) and t.id == "seed" for t in n.targets)]
+    assert len(asignaciones) == 1
+    assert isinstance(asignaciones[0].value, ast.Call) and ast.unparse(asignaciones[0].value.func) == "validate_mode"
+
+
+class _Detener(Exception):
+    pass
+
+
+@sin_muestra
+@sin_csv_crudo
+def test_run_experiment_official_entrega_semilla_20_a_particion_y_modelos(monkeypatch):
+    """Ejecuta run_experiment('OFFICIAL') real hasta antes de entrenar y espía las semillas."""
+    from src import modeling
+    from src.preprocessing import build_feature_schema, build_preprocessor
+
+    vistos = {"particion": [], "pipelines": [], "random_forest": []}
+    real_plan, real_pipeline, real_rf = modeling.create_partition_plan, modeling.make_pipeline, modeling.RandomForestClassifier
+
+    def plan_espia(sample, seed, sample_hash):
+        vistos["particion"].append(seed)
+        return real_plan(sample, seed, sample_hash)
+
+    def pipeline_espia(columns, seed, *args, **kwargs):
+        vistos["pipelines"].append(seed)
+        return real_pipeline(columns, seed, *args, **kwargs)
+
+    def rf_espia(*args, **kwargs):
+        vistos["random_forest"].append(kwargs.get("random_state"))
+        return real_rf(*args, **kwargs)
+
+    def detener(*args, **kwargs):
+        raise _Detener
+
+    monkeypatch.setattr(modeling, "create_partition_plan", plan_espia)
+    monkeypatch.setattr(modeling, "make_pipeline", pipeline_espia)
+    monkeypatch.setattr(modeling, "RandomForestClassifier", rf_espia)
+    monkeypatch.setattr(modeling, "cross_validate", detener)
+
+    approval = modeling.load_variable_approval(config.DOCS_DIR / "VARIABLES_OFICIALES.json")
+    columns = approval["columns"]
+    with pytest.raises(_Detener):
+        modeling.run_experiment(
+            "OFFICIAL",
+            group_number=config.GROUP_NUMBER,
+            official_sample=SAMPLE_80,
+            sample_manifest=MANIFEST,
+            criterion_path=CRITERION_PATH,
+            preprocessor=build_preprocessor(columns, use_new_features=approval["use_new_features"],
+                                            use_pca=approval["use_pca"]),
+            feature_schema=build_feature_schema(columns, approval["references"],
+                                                use_new_features=approval["use_new_features"]),
+        )
+    assert vistos["particion"] == [20]
+    assert vistos["pipelines"] and set(vistos["pipelines"]) == {20}
+    assert vistos["random_forest"] == [20]
