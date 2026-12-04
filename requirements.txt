@@ -1,12 +1,14 @@
+# Dependencias de ejecución del dashboard (app/app.py).
+# Streamlit Community Cloud instala este archivo; lo que solo usan cuadernos,
+# scripts o tests vive en requirements-dev.txt.
+#
+# El dashboard carga models/final_pipeline.joblib, serializado con
+# pandas 3.1.0 / scikit-learn 1.9.1. El pickle referencia numpy._core,
+# que solo existe desde numpy 2.x: con numpy 1.x el modelo no carga.
 pandas==3.1.0
-numpy>=1.26.0
+numpy>=2.0
 scikit-learn==1.9.1
 scipy>=1.13.0
 plotly>=5.22.0
 streamlit>=1.49.0
 joblib>=1.4.0
-requests>=2.31.0
-jupyter>=1.0.0
-ipykernel>=6.29.0
-matplotlib>=3.8.0
-pytest>=8.0.0

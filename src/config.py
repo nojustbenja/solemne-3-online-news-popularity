@@ -18,6 +18,9 @@ UCI_DATASET_URL = "https://archive.ics.uci.edu/dataset/332/online+news+popularit
 UCI_ZIP_URL = "https://archive.ics.uci.edu/static/public/332/online+news+popularity.zip"
 RAW_CSV_PATH = RAW_DATA_DIR / "OnlineNewsPopularity.csv"
 SAMPLE_80_PATH = PROCESSED_DATA_DIR / "official" / "sample_80.csv"
+# Derivado de sample_80.csv (solo shares e is_weekend) y versionado: es lo que lee
+# la pestaña 1 del dashboard, porque sample_80.csv no se distribuye con el repo.
+DASHBOARD_SHARES_PATH = PROCESSED_DATA_DIR / "official" / "dashboard_shares.csv"
 TRAIN_PATH = PROCESSED_DATA_DIR / "train.csv"
 TEST_PATH = PROCESSED_DATA_DIR / "test.csv"
 

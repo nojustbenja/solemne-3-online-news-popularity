@@ -28,6 +28,9 @@ data/processed/official/sample_80.csv
 
 # Reproducible local model binaries remain on disk, outside Git
 models/**/*.joblib
+# Excepción: el pipeline que carga el dashboard (ya versionado); sin él la app
+# no puede predecir en Streamlit Community Cloud.
+!models/final_pipeline.joblib
 
 # Secrets / Environment
 .env
