@@ -126,7 +126,7 @@ La aplicación quedará disponible en `http://localhost:8501`.
 - **Python version:** 3.12 (configurar 3.12 en "Advanced settings"; el pickle del modelo requiere numpy ≥ 2)
 - **Requirements file:** `requirements.txt`
 
-URL pública: _pendiente_
+URL pública: https://solemne-3-online-news-popularity-qnzzhpcv2sq2ugrrmr3happ.streamlit.app/
 
 ---
 
