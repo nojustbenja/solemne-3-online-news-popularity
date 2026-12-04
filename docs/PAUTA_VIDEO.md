@@ -97,8 +97,8 @@ Mostrar la URL en la barra del navegador al empezar.
   patrón es descriptivo y no causal.
 - Limitaciones: un solo medio y datos de 2013–2015; sin el texto original ni datos de promoción; la
   disponibilidad previa de algunas variables se basa en su definición; la señal es débil (ROC-AUC 0,69).
-- Revisión con IA: mencionar una observación de la IA y qué hicimos con ella (tomarla de la tabla 8.3 del
-  Anexo B, `docs/REVISION_IA.md`).
+- Revisión con IA (pendiente hasta redactar el informe): mencionar una observación de la IA y qué hicimos con
+  ella (tomarla de la tabla 8.3 del Anexo B del informe).
 - Cierre: "El modelo mejora a la línea base, no llega a la meta que fijamos y por eso lo proponemos solo
   como apoyo para priorizar, con un piloto antes de usarlo."
 
