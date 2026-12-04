@@ -46,7 +46,7 @@ ver `.gitignore`). No cargues un `joblib` de origen dudoso.
 
 Cada punto es una verificación de un minuto, no una afirmación sobre el estado actual.
 
-- **¿Quién escribe los artefactos del modelo?** Es `save_model_artifacts` en `src/modeling.py`,
+- **¿Quién escribe los artefactos del modelo?** Es `publish_final_artifacts` en `src/modeling.py`,
   llamada desde el cuaderno 03 oficial. Si nadie la llama, `models/final_pipeline.joblib` y
   `models/metrics.json` no se generan solos, y el dashboard no tiene qué mostrar.
 - **¿Los artefactos de `models/dev` corresponden al código vigente?** Compara dónde escribe
@@ -69,5 +69,5 @@ streamlit run app/app.py
 
 Un entorno limpio necesita instalar `requirements-dev.txt` (incluye `requirements.txt` más Jupyter,
 pytest y utilidades de red; para solo ejecutar el dashboard basta `requirements.txt`): el Python del
-sistema no trae `sklearn`, `streamlit` ni `plotly`. En el informe, toda cifra debe citar cuaderno y celda, numerando 1..N como
-las muestra Jupyter.
+sistema no trae `sklearn`, `streamlit` ni `plotly`. En el informe, toda cifra debe citar cuaderno y
+celda, numerando 1..N como las muestra Jupyter.

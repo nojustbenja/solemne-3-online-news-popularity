@@ -15,8 +15,8 @@ Entrenamiento oficial del grupo 20 (run `official-20261203T204345Z-47680b95`, se
 
 | Métrica (test) | Valor |
 | :--- | :--- |
-| F1 macro | 0,65 |
-| Recall clase popular | 0,68 |
+| F1 macro | 0,6485 |
+| Recall clase popular | 0,6791 |
 
 El criterio de éxito de [`docs/CRITERIO_EXITO.json`](docs/CRITERIO_EXITO.json) (recall clase popular ≥ 0,70 y F1 macro ≥ 0,65) **no se alcanzó**. El resultado se informa tal cual, sin reajustar la partición ni el umbral.
 
@@ -123,7 +123,7 @@ La aplicación quedará disponible en `http://localhost:8501`.
 
 - **Repositorio:** `https://github.com/nojustbenja/solemne-3-online-news-popularity`
 - **Main file:** `app/app.py`
-- **Python version:** 3.11 (configurar 3.11 en "Advanced settings"; el pickle del modelo requiere numpy ≥ 2)
+- **Python version:** 3.12 (configurar 3.12 en "Advanced settings"; el pickle del modelo requiere numpy ≥ 2)
 - **Requirements file:** `requirements.txt`
 
 URL pública: _pendiente_
