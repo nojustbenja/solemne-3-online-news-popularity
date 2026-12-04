@@ -18,10 +18,10 @@ for _p in (PROJECT_ROOT, APP_DIR):
         sys.path.insert(0, str(_p))
 
 from src.config import (  # noqa: E402
+    DASHBOARD_SHARES_PATH,
     FINAL_PIPELINE_PATH,
     METRICS_JSON_PATH,
     POPULARITY_THRESHOLD,
-    SAMPLE_80_PATH,
     UCI_DATASET_URL,
 )
 from predict_utils import (  # noqa: E402
@@ -30,6 +30,22 @@ from predict_utils import (  # noqa: E402
     predict_frame,
     validate_raw_frame,
 )
+
+
+def _num(valor: float | None, decimales: int = 4) -> str:
+    """Formatea un número con coma decimal para el texto en español."""
+    return "—" if valor is None else f"{valor:.{decimales}f}".replace(".", ",")
+
+
+FILAS_METRICAS = [
+    ("accuracy", "Accuracy"),
+    ("balanced_accuracy", "Balanced accuracy"),
+    ("precision_pos", "Precision (clase popular)"),
+    ("recall_pos", "Recall (clase popular)"),
+    ("f1_pos", "F1 (clase popular)"),
+    ("f1_macro", "F1 macro"),
+    ("roc_auc", "ROC-AUC"),
+]
 
 
 st.set_page_config(
@@ -67,9 +83,12 @@ with tab_overview:
         "informa la predicción del modelo. Patrón descriptivo, no causal."
     )
 
-    if SAMPLE_80_PATH.exists():
-        df_sample = pd.read_csv(SAMPLE_80_PATH)
-        st.success(f"Muestra 80 % cargada correctamente: {len(df_sample):,} registros.")
+    if DASHBOARD_SHARES_PATH.exists():
+        df_shares = pd.read_csv(DASHBOARD_SHARES_PATH)
+        st.success(
+            f"Datos de exploración cargados: {len(df_shares):,} artículos "
+            "(muestra oficial del 80 %, semilla 20)."
+        )
         col1, col2 = st.columns(2)
         with col1:
             max_shares = st.slider(
@@ -84,10 +103,10 @@ with tab_overview:
                 "Filtrar por día de publicación",
                 options=["Todos", "Fin de semana", "Día de semana"],
             )
-        filtered = df_sample[df_sample["shares"] <= max_shares]
-        if only_weekend == "Fin de semana" and "is_weekend" in filtered.columns:
+        filtered = df_shares[df_shares["shares"] <= max_shares]
+        if only_weekend == "Fin de semana":
             filtered = filtered[filtered["is_weekend"] == 1]
-        elif only_weekend == "Día de semana" and "is_weekend" in filtered.columns:
+        elif only_weekend == "Día de semana":
             filtered = filtered[filtered["is_weekend"] == 0]
 
         popular_pct = (
@@ -114,8 +133,9 @@ with tab_overview:
         st.plotly_chart(fig, width="stretch")
     else:
         st.warning(
-            "Aún no existe `data/processed/official/sample_80.csv`. "
-            "Ejecutar `python scripts/make_official_sample.py` para generarla."
+            "Falta `data/processed/official/dashboard_shares.csv`. "
+            "Regenerarlo con `python scripts/make_dashboard_data.py` "
+            "(requiere la muestra oficial de `python scripts/make_official_sample.py`)."
         )
 
 with tab_eval:
@@ -124,21 +144,33 @@ with tab_eval:
         metrics = json.loads(METRICS_JSON_PATH.read_text(encoding="utf-8"))
         if isinstance(metrics.get("test"), dict):
             metrics = {k: v for k, v in metrics.items() if k != "test"} | metrics["test"]
-        faltan = [
-            k
-            for k in ("precision_pos", "recall_pos", "f1_pos", "roc_auc")
-            if k not in metrics
-        ]
+        faltan = [clave for clave, _ in FILAS_METRICAS if clave not in metrics]
         if faltan:
             st.warning(
-                f"`models/metrics.json` no trae las claves planas {faltan}. "
+                f"`models/metrics.json` no trae las claves {faltan}. "
                 "Publicar con `publish_final_artifacts` (Rol 3), que las aplana."
             )
+        st.caption(
+            f"Fuente: `models/metrics.json`, ejecución "
+            f"`{metrics.get('execution_id', 'sin identificar')}`, modelo "
+            f"{metrics.get('selected_model', 'sin identificar')}."
+        )
         c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Precision (Popular)", f"{metrics.get('precision_pos', 0):.3f}")
-        c2.metric("Recall (Popular)", f"{metrics.get('recall_pos', 0):.3f}")
-        c3.metric("F1 (Popular)", f"{metrics.get('f1_pos', 0):.3f}")
-        c4.metric("ROC-AUC", f"{metrics.get('roc_auc', 0):.3f}")
+        c1.metric("Precision (Popular)", _num(metrics.get("precision_pos"), 3))
+        c2.metric("Recall (Popular)", _num(metrics.get("recall_pos"), 3))
+        c3.metric("F1 (Popular)", _num(metrics.get("f1_pos"), 3))
+        c4.metric("ROC-AUC", _num(metrics.get("roc_auc"), 3))
+
+        tabla = pd.DataFrame(
+            {
+                "Indicador": [etiqueta for _, etiqueta in FILAS_METRICAS],
+                "Valor en test": [
+                    _num(metrics.get(clave)) for clave, _ in FILAS_METRICAS
+                ],
+            }
+        )
+        st.dataframe(tabla, hide_index=True, width="stretch")
+
         nombres = ["Precision", "Recall", "F1", "ROC-AUC"]
         valores = [
             metrics.get("precision_pos", 0),
@@ -154,7 +186,79 @@ with tab_eval:
         )
         fig_metrics.update_yaxes(range=[0, 1])
         st.plotly_chart(fig_metrics, width="stretch")
-        st.json(metrics)
+
+        matriz = metrics.get("confusion_matrix")
+        if isinstance(matriz, list) and len(matriz) == 2:
+            st.markdown("**Matriz de confusión (conjunto de prueba)**")
+            st.dataframe(
+                pd.DataFrame(
+                    matriz,
+                    index=["Real: no popular", "Real: popular"],
+                    columns=["Pred: no popular", "Pred: popular"],
+                ),
+                width="stretch",
+            )
+
+        criterio = metrics.get("criterion")
+        if not isinstance(criterio, dict):
+            st.warning(
+                "`models/metrics.json` no trae el bloque `criterion` con el "
+                "criterio de éxito acordado; no se puede informar su estado."
+            )
+        else:
+            objetivo_recall = criterio.get("recall_pos")
+            objetivo_f1 = criterio.get("f1_macro")
+            recall_pos = metrics.get("recall_pos")
+            f1_macro = metrics.get("f1_macro")
+            alcanzado_recall = (
+                recall_pos is not None
+                and objetivo_recall is not None
+                and recall_pos >= objetivo_recall
+            )
+            alcanzado_f1 = (
+                f1_macro is not None
+                and objetivo_f1 is not None
+                and f1_macro >= objetivo_f1
+            )
+            st.markdown("**Criterio de éxito (fijado antes de modelar)**")
+            st.dataframe(
+                pd.DataFrame(
+                    {
+                        "Indicador": ["Recall (clase popular)", "F1 macro"],
+                        "Mínimo exigido": [
+                            _num(objetivo_recall, 2),
+                            _num(objetivo_f1, 2),
+                        ],
+                        "Obtenido en test": [_num(recall_pos), _num(f1_macro)],
+                        "Estado": [
+                            "Alcanzado" if alcanzado_recall else "No alcanzado",
+                            "Alcanzado" if alcanzado_f1 else "No alcanzado",
+                        ],
+                    }
+                ),
+                hide_index=True,
+                width="stretch",
+            )
+            if alcanzado_recall and alcanzado_f1:
+                st.success(
+                    "Criterio de éxito: **Cumplido**, con los dos umbrales "
+                    "alcanzados en el conjunto de prueba."
+                )
+            else:
+                pendientes = [
+                    f"{nombre} {_num(valor)} vs {_num(objetivo, 2)}"
+                    for nombre, valor, objetivo, alcanzado in (
+                        ("recall de la clase popular", recall_pos, objetivo_recall, alcanzado_recall),
+                        ("F1 macro", f1_macro, objetivo_f1, alcanzado_f1),
+                    )
+                    if not alcanzado
+                ]
+                st.error(
+                    "Criterio de éxito: **No cumplido**. "
+                    + "; ".join(pendientes)
+                    + ". El umbral y el criterio no se ajustan después de ver el "
+                    "conjunto de prueba: el resultado se informa tal cual."
+                )
     else:
         st.warning(
             "Aún no existe `models/metrics.json`. "
