@@ -1,6 +1,0 @@
-model,mean_f1_macro,std_f1_macro,params
-Dummy,0.3479293135628229,2.763955356281588e-05,baseline
-Decision Tree,0.5359727310543155,0.023201683482488484,baseline
-Random Forest,0.5658669279937365,0.0034418265225986643,baseline
-Random Forest,0.5658669279937365,0.0034418265225986643,"{""model__n_estimators"": 10, ""model__min_samples_leaf"": 2, ""model__max_features"": ""sqrt"", ""model__max_depth"": 10, ""model__class_weight"": ""balanced""}"
-Random Forest,0.5576068698667822,0.0062406132520382955,"{""model__n_estimators"": 20, ""model__min_samples_leaf"": 2, ""model__max_features"": ""sqrt"", ""model__max_depth"": null, ""model__class_weight"": ""balanced""}"
