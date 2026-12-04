@@ -37,16 +37,18 @@ Separa muestra, train, CV y test, y ajusta imputación, escalado, selección y P
 entrenamiento y de cada fold. Selecciona por CV, nunca por test. Si necesitas reajustar para cruzar
 el umbral, la misma partición deja de servir como evidencia.
 
-Las muestras `data/processed/*/sample_80.csv` y los `models/**/*.joblib` están en `.gitignore`: se
-regeneran localmente y no se citan como archivo entregado. No cargues un `joblib` de origen dudoso.
+Las muestras `data/processed/*/sample_80.csv` están en `.gitignore`: se regeneran localmente y no se
+citan como archivo entregado. Los `models/**/*.joblib` también, con una excepción versionada a
+propósito: `models/final_pipeline.joblib` (el dashboard lo necesita en Streamlit Community Cloud,
+ver `.gitignore`). No cargues un `joblib` de origen dudoso.
 
 ## Comprobaciones que evitan retrabajo
 
 Cada punto es una verificación de un minuto, no una afirmación sobre el estado actual.
 
-- **¿Quién escribe los artefactos del modelo?** Busca quién llama a `save_model_artifacts` en
-  `src/modeling.py`. Si nadie lo llama, `models/final_pipeline.joblib` y `models/metrics.json` no se
-  generan solos, y el dashboard no tiene qué mostrar.
+- **¿Quién escribe los artefactos del modelo?** Es `publish_final_artifacts` en `src/modeling.py`,
+  llamada desde el cuaderno 03 oficial. Si nadie la llama, `models/final_pipeline.joblib` y
+  `models/metrics.json` no se generan solos, y el dashboard no tiene qué mostrar.
 - **¿Los artefactos de `models/dev` corresponden al código vigente?** Compara dónde escribe
   `run_experiment` y qué claves trae `metadata.json`. Si no coinciden, no cites rutas ni celdas viejas
   y re-ejecuta el notebook antes de usar sus cifras.
@@ -65,6 +67,7 @@ python scripts/make_official_sample.py       # muestra oficial, semilla 20
 streamlit run app/app.py
 ```
 
-Un entorno limpio necesita instalar `requirements.txt`: el Python del sistema no trae `sklearn`,
-`streamlit` ni `plotly`. En el informe, toda cifra debe citar cuaderno y celda, numerando 1..N como
-las muestra Jupyter.
+Un entorno limpio necesita instalar `requirements-dev.txt` (incluye `requirements.txt` más Jupyter,
+pytest y utilidades de red; para solo ejecutar el dashboard basta `requirements.txt`): el Python del
+sistema no trae `sklearn`, `streamlit` ni `plotly`. En el informe, toda cifra debe citar cuaderno y
+celda, numerando 1..N como las muestra Jupyter.
