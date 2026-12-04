@@ -1,6 +1,6 @@
 # Mapa de evidencias para el informe y el video
 
-Cifras tomadas de los cuadernos oficiales ejecutados en la rama `fix/auditoria-rubrica` (2026-12-04).
+Cifras tomadas de los cuadernos oficiales ejecutados y verificadas en `main` (commit `fe2d1f1`, 2026-12-04).
 Las celdas se numeran 1..N contando markdown y código, como las muestra Jupyter. Si un cuaderno se
 vuelve a ejecutar o se le agregan celdas, revisar esta tabla antes de citarla.
 

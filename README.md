@@ -5,7 +5,7 @@ Proyecto grupal de **Introducción a la Ciencia de Datos (Semana 17, Universidad
 - **Dataset:** [Online News Popularity (UCI Machine Learning Repository)](https://archive.ics.uci.edu/dataset/332/online+news+popularity)
 - **Técnica:** Clasificación binaria (`is_popular = 1` si `shares >= 1400`, corte estándar de Fernandes et al., 2015)
 - **Stack del Dashboard:** Python + Streamlit + Plotly (despliegue en Streamlit Community Cloud)
-- **Semilla de reproducibilidad:** definida de forma centralizada en [`src/config.py`](src/config.py) (`SEED = 20`, el número del grupo; `DEV_SEED = 7319` solo reproduce resultados DEV históricos).
+- **Semilla de reproducibilidad:** definida de forma centralizada en [`src/config.py`](src/config.py) (`GROUP_NUMBER = 20` y `OFFICIAL_SEED = GROUP_NUMBER`; `DEV_SEED = 7319` solo reproduce resultados DEV históricos).
 
 ---
 
