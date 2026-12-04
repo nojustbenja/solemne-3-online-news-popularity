@@ -16,7 +16,7 @@
 - **Conjunto de datos:** Online News Popularity (UCI Machine Learning Repository)
 - **Enlace al Dashboard (URL pública):** https://solemne-3-online-news-popularity-qnzzhpcv2sq2ugrrmr3happ.streamlit.app/
 - **Enlace al Repositorio:** https://github.com/nojustbenja/solemne-3-online-news-popularity
-- **Enlace a la Presentación Grabada (≤10 min):** [Pendiente]
+- **Enlace a la Presentación Grabada (≤10 min):** https://drive.google.com/drive/folders/1XGMz1QAbHk9Z6GP04KC-xe1ZHFz6Yybq?usp=sharing (carpeta del grupo)
 
 ---
 
