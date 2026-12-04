@@ -79,7 +79,7 @@ with tab_overview:
         "semana son populares (`shares >= 1.400`) en el **71,4 %** de los casos, frente "
         "al **50,7 %** en día de semana; la mediana de shares es 1.900 vs 1.400. "
         "**Implicación para la decisión editorial:** conviene priorizar la publicación "
-        "o la promoción en fin de semana; para un artículo concreto, la pestaña 2 "
+        "o la promoción en fin de semana; para un artículo concreto, la pestaña 3 "
         "informa la predicción del modelo. Patrón descriptivo, no causal."
     )
 
@@ -130,6 +130,12 @@ with tab_overview:
             title="Distribución de shares (muestra filtrada)",
             labels={"shares": "Cantidad de shares", "count": "Artículos"},
         )
+        fig.add_vline(
+            x=POPULARITY_THRESHOLD,
+            line_dash="dash",
+            annotation_text=f"Umbral de popularidad ({POPULARITY_THRESHOLD:,} shares)",
+        )
+        fig.update_yaxes(title_text="Cantidad de artículos")
         st.plotly_chart(fig, width="stretch")
     else:
         st.warning(
@@ -198,6 +204,19 @@ with tab_eval:
                 ),
                 width="stretch",
             )
+            st.caption(
+                "Filas: clase real; columnas: clase predicha, en número de artículos del "
+                "conjunto de prueba. Los falsos negativos (real popular, predicho no popular) "
+                "son artículos populares que el editor dejaría sin priorizar; los falsos "
+                "positivos gastan promoción en artículos que no llegan a 1.400 shares."
+            )
+        st.info(
+            "**Cómo leer estos resultados.** El modelo acierta en alrededor de 2 de cada 3 "
+            "artículos: sirve para ordenar prioridades, no para decidir de forma automática. "
+            "Límites: datos de un solo medio (Mashable, 2013–2015), sin el texto original ni "
+            "información de promoción, y señal débil en las variables disponibles antes de "
+            "publicar."
+        )
 
         criterio = metrics.get("criterion")
         if not isinstance(criterio, dict):

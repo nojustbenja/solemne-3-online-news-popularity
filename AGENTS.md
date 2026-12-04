@@ -18,7 +18,7 @@ completo de fases y archivos está en `docs/DIVISION_TRABAJO.md`; no hace falta 
 | Guille | 2 | 3.1–3.6 | `docs/GUIA_ROL2.md`, `docs/ROL2_CONTRATO_INTEGRACION.md` |
 | Simón | 3 | 4.1–5.3 | `docs/ROL3_ESTADO.md`, `docs/ROL3_METODOLOGIA.md`, `docs/ROL3_INTEGRACION.md` |
 | Carlita | 4 | 9.1–9.6 | `README.md`, `app/app.py` |
-| Benjamín Zamora | 5 | 6.1–8.3 | `docs/INFORME_ESTRUCTURA.md` |
+| Benjamín Zamora | 5 | 6.1–8.3 | `docs/INFORME_ESTRUCTURA.md`, `docs/ROL5_ESTADO.md` |
 
 Si no logras identificar usuario o rol, o el pedido cruza dos roles, pregunta antes de tocar archivos.
 Trabaja en la rama del rol, no modifiques `main` y no descartes cambios ni PRs de otras personas.
