@@ -2,7 +2,7 @@
   "version": "1.0",
   "approval_status": "aprobado",
   "agreement_date": "2026-12-03",
-  "agreement_reference": "Aprobación parcial verificable (4 de 5, verificado 2026-12-04 vía gh): Benjamín Zamora (docs/CRITERIO_EXITO.json), Carlita, Simón Aspee y Guillermo Serrano (comentarios en el issue #4: https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4). Pendiente de acuse formal en el issue #4: Vicente (acuse verbal por WhatsApp 2026-12-03, no verificable desde el repo).",
+  "agreement_reference": "Aprobación de los 5 integrantes verificable en GitHub (issue #4, verificado 2026-12-04 vía gh): Benjamín Zamora (docs/CRITERIO_EXITO.json), Carlita, Simón Aspee, Guillermo Serrano y Vicente, con comentarios «apruebo criterio y variables» en https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4.",
   "use_new_features": true,
   "use_pca": false,
   "groups": [
@@ -32,5 +32,5 @@
     "LDA_*": "No se pueden recalcular para una noticia nueva sin el modelo de temas original.",
     "sentimiento_y_subjetividad": "Requieren el léxico y extractor originales, que no se distribuyen con los datos."
   },
-  "human_responsibility": "La aprobación corresponde a los 5 integrantes; a 2026-12-04 hay 4 acuses verificables en GitHub (issue #4), pendiente Vicente. Al completar los 5 acuses en el issue #4, actualizar agreement_reference para citarlos y dejar approval_status en 'aprobado' con evidencia verificable."
+  "human_responsibility": "La aprobación corresponde a los 5 integrantes y consta con 5/5 acuses verificables en el issue #4 (verificado 2026-12-04 vía gh)."
 }
