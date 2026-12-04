@@ -1,0 +1,16 @@
+# Entorno de desarrollo: la app más lo que usan cuadernos, scripts y tests.
+# Instalar con: python -m pip install -r requirements-dev.txt
+-r requirements.txt
+
+# Cuadernos y reproducción de artefactos
+jupyter>=1.0.0
+ipykernel>=6.29.0
+
+# Descarga del dataset UCI y utilidades de red
+requests>=2.31.0
+
+# Gráficos de EDA e informes (src/data_understanding.py, src/modeling.py)
+matplotlib>=3.8.0
+
+# Tests
+pytest>=8.0.0
