@@ -27,4 +27,4 @@ Suite completa tras incorporar el bloqueo de Rol 2: `TMPDIR="$HOME/.hermes/cache
 
 ## Cierre
 
-Criterio de éxito ratificado el 2026-12-03 (`docs/CRITERIO_EXITO.json`: recall clase popular ≥ 0,70 y F1 macro ≥ 0,65). El entrenamiento oficial se ejecutó una vez (run `official-20261203T204345Z-47680b95`, Random Forest, semilla 20): F1 macro 0,65 y recall clase popular 0,68 en test; el criterio no se alcanzó y el resultado se informa sin reajustes. La descarga del dataset regenera `OnlineNewsPopularity.names` con `python -m src.data_loader`.
+Criterio de éxito ratificado el 2026-12-03 (`docs/CRITERIO_EXITO.json`: recall clase popular ≥ 0,70 y F1 macro ≥ 0,65). El entrenamiento oficial se ejecutó una vez (run `official-20261203T204345Z-47680b95`, Random Forest, semilla 20): F1 macro 0,6485 y recall clase popular 0,6791 en test; el criterio no se alcanzó y el resultado se informa sin reajustes. La descarga del dataset regenera `OnlineNewsPopularity.names` con `python -m src.data_loader`.
