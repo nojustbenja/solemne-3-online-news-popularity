@@ -171,11 +171,12 @@ with tab_eval:
         )
         st.dataframe(tabla, hide_index=True, width="stretch")
 
-        nombres = ["Precision", "Recall", "F1", "ROC-AUC"]
+        nombres = ["Precision", "Recall", "F1 popular", "F1 macro",  "ROC-AUC"]
         valores = [
             metrics.get("precision_pos", 0),
             metrics.get("recall_pos", 0),
             metrics.get("f1_pos", 0),
+            metrics.get("f1_macro", 0),
             metrics.get("roc_auc", 0),
         ]
         fig_metrics = px.bar(
@@ -337,7 +338,7 @@ with tab_predict:
                     conteos = [
                         ("n_tokens_title", "Tokens en el título", 6),
                         ("n_tokens_content", "Tokens en el contenido", 800),
-                        ("num_hrefs", "Enlaces externos", 5),
+                        ("num_hrefs", "Total de enlaces (incluye autoenlaces)", 5),
                         ("num_self_hrefs", "Autoenlaces", 2),
                         ("num_imgs", "Imágenes", 1),
                         ("num_videos", "Videos", 0),
@@ -345,7 +346,7 @@ with tab_predict:
                     ]
                     proporciones = [
                         ("n_unique_tokens", "Proporción de tokens únicos", 0.6),
-                        ("n_non_stop_words", "Proporción de palabras no vacías", 0.7),
+                        ("n_non_stop_words", "Proporción de palabras no vacías", 1.0),
                         ("n_non_stop_unique_tokens", "Proporción de no vacías únicas", 0.5),
                     ]
                     valores: dict[str, float] = {}

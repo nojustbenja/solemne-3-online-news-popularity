@@ -63,6 +63,16 @@ def validate_raw_frame(df: pd.DataFrame) -> list[str]:
     df = df.loc[:, ALL_INPUT_COLUMNS]
     for col in ALL_INPUT_COLUMNS:
         try:
+            missing = (
+            df[col].isna()
+            | df[col].astype("string").str.strip().eq("").fillna(False)
+            )
+            if missing.any():
+                errores.append(
+                    f"La columna {col} tiene celdas vacías. "
+                    "Completa ese dato antes de predecir."
+            )
+            continue
             vals = pd.to_numeric(df[col], errors="raise")
         except (ValueError, TypeError):
             errores.append(f"La columna {col} debe ser numérica")
