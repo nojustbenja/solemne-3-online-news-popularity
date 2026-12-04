@@ -14,16 +14,16 @@
 
 - **Problema:** el modo OFFICIAL aceptaba la muestra DEV y un booleano de confirmación.
 - **Decisión:** exigir grupo confirmado coherente, muestra y manifiesto que se regeneren exactamente desde el CSV de origen con semilla de grupo, hashes y datos concordantes; rechazar DEV y copias idénticas. Exigir criterio con definición, cortes, versión, estado, fecha y referencia humanos.
-- **Evidencia:** `src/sampling.py`, `src/modeling.py`, `docs/CRITERIO_EXITO.json` y pruebas de manipulación. El criterio real está **pendiente**, fecha y referencia `null`; no se inventó aprobación.
-- **Impacto:** la verificación protege consistencia y trazabilidad, no demuestra independientemente autenticidad o autorización humana. **Corrección de software implementada; aprobación y preparación real Rol 2 pendientes.**
+- **Evidencia:** `src/sampling.py`, `src/modeling.py`, `docs/CRITERIO_EXITO.json` y pruebas de manipulación. El criterio quedó **ratificado** el 2026-12-03 con fecha y referencia registrados; no se inventó aprobación.
+- **Impacto:** la verificación protege consistencia y trazabilidad, no demuestra independientemente autenticidad o autorización humana. **Corrección de software implementada; aprobación registrada el 2026-12-03 y preparación de Rol 2 integrada en el entrenamiento oficial.**
 
 ## 3. Esquema, nulos e integración Rol 2
 
 - **Problema:** el pipeline estaba acoplado a nueve campos y rechazaba nulos antes de imputar.
 - **Decisión:** mantener el validador histórico para el joblib DEV y admitir un esquema explícito versionado con campos conocidos, autorización temporal documentada, tipos, dominios, campos requeridos/opcionales, política de nulos, exclusiones y derivados. Rechazar variables prohibidas, desconocidas o no autorizadas. Si se permiten nulos, exigir que el preprocesamiento realmente los resuelva.
 - **Justificación:** separar validación estructural, reglas de dominio e imputación aprendida dentro del pipeline y cada fold, sin convertir el CSV completo en lista de predictores.
-- **Evidencia:** `src/feature_schema.py`, `make_pipeline` y pruebas de fixtures; `docs/ROL2_CONTRATO_INTEGRACION.md`.
-- **Impacto:** se preparó una interfaz, pero Rol 2 aún debe entregar y justificar transformaciones, tres atributos, PCA y evidencia temporal. `ROLE2_INTEGRATION_APPROVED = False` bloquea `run_experiment` OFFICIAL incluso si se registra el criterio; solo corresponde cambiarlo tras la revisión humana real. El booleano no autentica dicha revisión. **Corrección implementada; integración académica pendiente.**
+- **Evidencia:** `src/feature_schema.py`, `make_pipeline` y pruebas de fixtures; `docs/VARIABLES_OFICIALES.json` y `notebooks/02_preparacion_datos.ipynb` (el contrato de integración se eliminó en la limpieza de la entrega, commit `2feb23d`).
+- **Impacto:** Rol 2 entregó y justificó las transformaciones, los tres atributos con IA, la decisión de PCA y la evidencia temporal; tras la revisión grupal se levantó el bloqueo y se ejecutó el entrenamiento OFFICIAL. **Integración realizada y ejecutada.**
 
 ## 4. Identidad, partición y trazabilidad futura
 
@@ -35,4 +35,4 @@
 ## 5. Criterio y umbral
 
 - **Decisión:** mantener `shares >= 1400`, recall+ ≥ 0,70, F1 macro ≥ 0,65 y selección por F1 macro. No se ajustó el umbral de decisión. La propuesta opcional OOF/anidada de la auditoría sigue sin ejecutar.
-- **Estado:** criterio pendiente de acuerdo y referencia humana; no existe evaluación oficial de modelos.
+- **Estado:** criterio ratificado el 2026-12-03. Existe evaluación oficial (run `official-20261203T204345Z-47680b95`, `models/metrics.json`): F1 macro 0,6485 y recall popular 0,6791 — no alcanzan el criterio y se informan tal cual, sin mover el umbral ni la partición.

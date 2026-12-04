@@ -31,16 +31,13 @@ solemne-3/
 │   └── predict_utils.py                # Carga del pipeline y predicción para la app
 ├── data/
 │   ├── raw/                            # Dataset UCI original (descargado por script)
-│   └── processed/                      # Muestras, EDA y splits (official = entrega, dev = historial)
+│   └── processed/                      # Muestras, EDA y splits oficiales (entrega)
 ├── docs/                               # Documentación de estado, metodología y criterios
 ├── models/                             # Artefactos: models/final_pipeline.joblib (versionado) y runs oficiales
 ├── notebooks/
 │   ├── 01_comprension_datos_official.ipynb   # Fases 1 y 2 — OFICIAL (entrega)
 │   ├── 02_preparacion_datos.ipynb            # Fase 3 — OFICIAL (entrega)
-│   ├── 03_modelado_evaluacion_official.ipynb # Fases 4 y 5 — OFICIAL (entrega)
-│   └── dev/                                  # Historial DEV (semilla 7319), no es entrega
-│       ├── 01_comprension_datos.ipynb
-│       └── 03_modelado_evaluacion.ipynb
+│   └── 03_modelado_evaluacion_official.ipynb # Fases 4 y 5 — OFICIAL (entrega)
 ├── scripts/
 │   ├── make_official_sample.py         # Muestra oficial estratificada (semilla 20)
 │   └── make_dashboard_data.py          # Genera data/processed/official/dashboard_shares.csv
@@ -59,7 +56,7 @@ solemne-3/
 └── README.md
 ```
 
-Los cuadernos con sufijo `_official` (y `02_preparacion_datos.ipynb`) son la entrega. Los cuadernos de `notebooks/dev/`, `models/dev/` y `data/processed/dev/` conservan el historial provisional con semilla 7319 y no constituyen entrega.
+Los tres cuadernos son la entrega. El historial provisional DEV (semilla 7319) se eliminó de la rama principal en la limpieza de la entrega (commit `2feb23d`) y sigue disponible en el historial de git.
 
 ---
 
