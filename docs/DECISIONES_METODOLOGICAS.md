@@ -8,7 +8,7 @@
 - **Decisión:** el usuario confirmó grupo 20; `GROUP_NUMBER = SEED = OFFICIAL_SEED = 20`, mientras `DEV_SEED = 7319` reproduce exclusivamente DEV. La confirmación del grupo no ratifica el criterio de éxito.
 - **Justificación:** corresponde al requerimiento de semilla por número de grupo, evitando confundir los modos.
 - **Evidencia:** `data/processed/official/sample_80.csv` y `sample_manifest.json`; fuente SHA-256 `b66d9088632308cc27fa35af847650d174a5a50503987c4e511de94a99d1c218`, muestra `082b4531c792e5742c5e01676ec4572da7444277db6cba76fdfc1b3053a95c38`, 31.715 IDs únicos y reproducción estratificada exacta. El manifiesto registra IDs ordenados, versión, método, versiones de bibliotecas y distribuciones.
-- **Impacto:** muestra y EDA oficiales separados, sin modificar DEV; no se ha ejecutado modelado oficial. **Implementado y verificado.** Los hashes y la confirmación local no autentican independientemente el origen o la autoridad del acuerdo: revisión humana sigue siendo obligatoria.
+- **Impacto:** muestra y EDA oficiales separados, sin modificar DEV; en ese momento no se había ejecutado modelado oficial (hoy existe el run `official-20261203T204345Z-47680b95`, ver §5). **Implementado y verificado.** Los hashes y la confirmación local no autentican independientemente el origen o la autoridad del acuerdo: revisión humana sigue siendo obligatoria.
 
 ## 2. Bloqueo de procedencia y criterio
 
