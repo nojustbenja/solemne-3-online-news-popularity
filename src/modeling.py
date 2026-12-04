@@ -20,7 +20,7 @@ from sklearn.base import BaseEstimator, TransformerMixin, clone
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
-from sklearn.model_selection import RandomizedSearchCV, StratifiedGroupKFold, cross_validate, train_test_split
+from sklearn.model_selection import RandomizedSearchCV, cross_validate
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeClassifier
 from src import config as project_config
@@ -234,53 +234,6 @@ def make_pipeline(columns: list[str], seed: int, estimator: Any = None,
     steps.append(("model", estimator if estimator is not None else DecisionTreeClassifier(
         max_depth=5, min_samples_leaf=10, criterion="gini", random_state=seed)))
     return Pipeline(steps)
-
-
-def duplicate_groups(frame: pd.DataFrame, cols: list[str]) -> tuple[np.ndarray, dict]:
-    """Connected components of URL, exact feature, and rounded feature matches.
-
-    Rounding all allowed features to one decimal is a bounded hash-based proxy,
-    not an exhaustive search for semantically near-duplicate articles.
-    """
-    n = len(frame)
-    parent = np.arange(n)
-    def root(i: int) -> int:
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = int(parent[i])
-        return i
-    counts = {}
-    keys = {"exact": frame[cols], "near_rounded_1_decimal": frame[cols].round(1)}
-    if "url" in frame:
-        keys["url"] = frame[["url"]].fillna("")
-    for name, values in keys.items():
-        hashed = pd.util.hash_pandas_object(values, index=False).to_numpy()
-        seen = {}
-        matches = 0
-        for i, key in enumerate(hashed):
-            if name == "url" and not str(values.iloc[i, 0]).strip():
-                continue
-            if key in seen:
-                a, b = root(i), root(seen[key])
-                parent[a] = b
-                matches += 1
-            else:
-                seen[key] = i
-        counts[name] = matches
-    return np.array([root(i) for i in range(n)]), counts
-
-
-def split_data(frame: pd.DataFrame, seed: int) -> tuple[pd.DataFrame, pd.DataFrame]:
-    y = create_target(frame) if "shares" in frame else frame["is_popular"]
-    groups, _ = duplicate_groups(frame, allowed_features(frame))
-    if len(np.unique(groups)) == len(frame):
-        train, test = train_test_split(np.arange(len(frame)), test_size=0.30,
-                                       random_state=seed, stratify=y)
-    else:
-        # Three group folds approximate 70/30 without ever splitting a group.
-        splitter = StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=seed)
-        train, test = min(splitter.split(frame, y, groups), key=lambda p: abs(len(p[1]) / len(frame) - .30))
-    return frame.iloc[train].copy(), frame.iloc[test].copy()
 
 
 def load_dev_sample(sample_path: Path, raw_path: Path, seed: int) -> pd.DataFrame:

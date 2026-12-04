@@ -70,7 +70,7 @@ def test_official_rejects_dev_sample_even_if_copied(tmp_path, monkeypatch):
 
 
 def test_confirmed_group_and_seeds_are_separate():
-    assert config.GROUP_NUMBER == config.SEED == config.OFFICIAL_SEED == 20
+    assert config.GROUP_NUMBER == config.OFFICIAL_SEED == 20
     assert config.DEV_SEED == 7319
     assert modeling.validate_mode("DEV") == 7319
 
