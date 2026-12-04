@@ -2,7 +2,7 @@
   "version": "1.0",
   "approval_status": "aprobado",
   "agreement_date": "2026-12-03",
-  "agreement_reference": "Aprobación de los 5 integrantes: Benjamín Zamora y Carlita en el issue #4 (https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4); Vicente, Guille y Simón por el WhatsApp del grupo el 2026-12-03, según informó Simón.",
+  "agreement_reference": "Aprobación parcial verificable: Benjamín Zamora (docs/CRITERIO_EXITO.json) y Carlita (comentario en el issue #4: https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4). Pendientes de acuse formal en el issue #4: Vicente, Guille y Simón (acuse verbal por WhatsApp 2026-12-03, no verificable desde el repo).",
   "use_new_features": true,
   "use_pca": false,
   "groups": [
@@ -32,5 +32,5 @@
     "LDA_*": "No se pueden recalcular para una noticia nueva sin el modelo de temas original.",
     "sentimiento_y_subjetividad": "Requieren el léxico y extractor originales, que no se distribuyen con los datos."
   },
-  "human_responsibility": "La aprobación corresponde al grupo. Al aprobar: cambiar approval_status a 'aprobado' y completar agreement_date (AAAA-MM-DD) y agreement_reference."
+  "human_responsibility": "La aprobación corresponde a los 5 integrantes; a 2026-12-04 hay 2 acuses verificables en GitHub (issue #4). Al completar los 5 acuses en el issue #4, actualizar agreement_reference para citarlos y dejar approval_status en 'aprobado' con evidencia verificable."
 }
