@@ -38,8 +38,9 @@ solemne-3/
 │   ├── 01_comprension_datos_official.ipynb   # Fases 1 y 2 — OFICIAL (entrega)
 │   ├── 02_preparacion_datos.ipynb            # Fase 3 — OFICIAL (entrega)
 │   ├── 03_modelado_evaluacion_official.ipynb # Fases 4 y 5 — OFICIAL (entrega)
-│   ├── 01_comprension_datos.ipynb            # Historial DEV (semilla 7319), no es entrega
-│   └── 03_modelado_evaluacion.ipynb          # Historial DEV (semilla 7319), no es entrega
+│   └── dev/                                  # Historial DEV (semilla 7319), no es entrega
+│       ├── 01_comprension_datos.ipynb
+│       └── 03_modelado_evaluacion.ipynb
 ├── scripts/
 │   ├── make_official_sample.py         # Muestra oficial estratificada (semilla 20)
 │   └── make_dashboard_data.py          # Genera data/processed/official/dashboard_shares.csv
@@ -58,7 +59,7 @@ solemne-3/
 └── README.md
 ```
 
-Los cuadernos con sufijo `_official` (y `02_preparacion_datos.ipynb`) son la entrega. Los cuadernos DEV, `models/dev/` y `data/processed/dev/` conservan el historial provisional con semilla 7319 y no constituyen entrega.
+Los cuadernos con sufijo `_official` (y `02_preparacion_datos.ipynb`) son la entrega. Los cuadernos de `notebooks/dev/`, `models/dev/` y `data/processed/dev/` conservan el historial provisional con semilla 7319 y no constituyen entrega.
 
 ---
 

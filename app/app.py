@@ -78,9 +78,10 @@ with tab_overview:
         "**Hallazgo (muestra oficial, 31.715 artículos):** los artículos de fin de "
         "semana son populares (`shares >= 1.400`) en el **71,4 %** de los casos, frente "
         "al **50,7 %** en día de semana; la mediana de shares es 1.900 vs 1.400. "
-        "**Implicación para la decisión editorial:** conviene priorizar la publicación "
-        "o la promoción en fin de semana; para un artículo concreto, la pestaña 3 "
-        "informa la predicción del modelo. Patrón descriptivo, no causal."
+        "**Implicación para la decisión editorial:** los artículos de fin de semana "
+        "tienen mayor tasa de popularidad; conviene probarlo con un piloto antes de "
+        "cambiar la programación o la promoción. Es un patrón descriptivo, no causal. "
+        "Para un artículo concreto, la pestaña 3 informa la predicción del modelo."
     )
 
     if DASHBOARD_SHARES_PATH.exists():
