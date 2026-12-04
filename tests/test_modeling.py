@@ -32,12 +32,19 @@ def test_target_rejects_missing_counts():
         modeling.create_target(pd.DataFrame({"shares": [float("nan")]}))
 
 
-def test_split_reproducible_and_disjoint():
-    data = frame()
-    a, b = modeling.split_data(data, 7319)
-    c, d = modeling.split_data(data, 7319)
-    assert a.index.equals(c.index) and b.index.equals(d.index)
-    assert set(a.index).isdisjoint(b.index)
+def _with_source_ids(data: pd.DataFrame) -> pd.DataFrame:
+    data = data.copy()
+    data.index = pd.Index(data.index, name="source_row_id")
+    return data
+
+
+def test_partition_reproducible_and_disjoint():
+    data = _with_source_ids(frame())
+    a = modeling.create_partition_plan(data, 7319, "hash")
+    b = modeling.create_partition_plan(data, 7319, "hash")
+    assert a["train_ids"] == b["train_ids"] and a["test_ids"] == b["test_ids"]
+    assert set(a["train_ids"]).isdisjoint(a["test_ids"])
+    assert set(a["train_ids"]) | set(a["test_ids"]) == set(data.index)
 
 
 def test_features_exclude_forbidden():
@@ -82,12 +89,12 @@ def test_roc_auc_is_omitted_for_single_true_class():
     assert "roc_auc" not in values
 
 
-def test_duplicate_groups_do_not_cross_test():
-    data = frame()
-    data.loc[1, ["n_tokens_title", "n_tokens_content", "num_imgs"]] = data.loc[0, ["n_tokens_title", "n_tokens_content", "num_imgs"]]
-    train, test = modeling.split_data(data, 7319)
-    assert (0 in train.index) == (1 in train.index)
-    assert (0 in test.index) == (1 in test.index)
+def test_duplicated_urls_do_not_cross_test():
+    data = _with_source_ids(frame())
+    data.loc[1, "url"] = data.loc[0, "url"]
+    plan = modeling.create_partition_plan(data, 7319, "hash")
+    assert (0 in plan["train_ids"]) == (1 in plan["train_ids"])
+    assert (0 in plan["test_ids"]) == (1 in plan["test_ids"])
 
 
 def test_official_blocked_and_artifact_paths_distinct():

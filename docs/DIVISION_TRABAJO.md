@@ -23,7 +23,7 @@
 - **Archivos propios:** `notebooks/01_comprension_datos.ipynb`, `data/processed/official/sample_80.csv`
 - **Requisitos cubiertos:**
   - `1.1`–`1.5`: 3 preguntas CRISP-DM (*Business Understanding*), contexto, usuario (rol concreto) y decisión, pregunta analítica (clasificación) y criterio de éxito fijado antes de modelar (métrica, umbral y justificación).
-  - `2.1`–`2.7`: 3 preguntas CRISP-DM (*Data Understanding*), ficha UCI, tabla de variables relevantes, calidad de datos (faltantes, duplicados, atípicos con método declarado, distribución objetivo, ≥3 gráficos interpretados), declaración de datos sintéticos con cita UCI, ≥3 limitaciones y generación de la **muestra estratificada del 80 %** con `SEED` de `src/config.py` + tabla comparativa completo vs muestra.
+  - `2.1`–`2.7`: 3 preguntas CRISP-DM (*Data Understanding*), ficha UCI, tabla de variables relevantes, calidad de datos (faltantes, duplicados, atípicos con método declarado, distribución objetivo, ≥3 gráficos interpretados), declaración de datos sintéticos con cita UCI, ≥3 limitaciones y generación de la **muestra estratificada del 80 %** con `OFFICIAL_SEED` de `src/config.py` + tabla comparativa completo vs muestra.
 - **Entrega clave para los demás:** guardar `data/processed/official/sample_80.csv` y `sample_manifest.json` para que Rol 2 y Rol 3 trabajen sobre exactamente la misma muestra verificable.
 
 ### Rol 2 (Guille) — Preparación de Datos, PCA e Ingeniería de Características con IA (15 %)
@@ -42,7 +42,7 @@
 - **Rama:** `feat/rol-3-modelado`
 - **Archivos propios:** `notebooks/03_modelado_evaluacion.ipynb`, `src/modeling.py`, `models/final_pipeline.joblib`, `models/metrics.json`
 - **Requisitos cubiertos:**
-  - `4.1`–`4.6`: 3 preguntas CRISP-DM (*Modeling*), técnica y ≥2 métricas justificadas, esquema de validación (train/test estratificado + CV `k≥5` con `SEED` fija, sin tocar test para hiperparámetros), modelo **línea base** simple, modelo **alternativo** documentando rangos probados y elegidos, y auditoría explícita de fuga de información (3 preguntas Sí/No + explicación).
+  - `4.1`–`4.6`: 3 preguntas CRISP-DM (*Modeling*), técnica y ≥2 métricas justificadas, esquema de validación (train/test estratificado + CV `k≥5` con `OFFICIAL_SEED` fija, sin tocar test para hiperparámetros), modelo **línea base** simple, modelo **alternativo** documentando rangos probados y elegidos, y auditoría explícita de fuga de información (3 preguntas Sí/No + explicación).
   - `5.1`–`5.3`: Tabla comparativa en conjunto de prueba reservado, matriz de confusión + precisión, recall y F1 por clase, y justificación del modelo elegido (máx. 1 párrafo).
 - **Entrega clave para los demás:** pipeline final serializado (`models/final_pipeline.joblib`) y métricas/resultados en `models/metrics.json` para que el dashboard (Rol 4) muestre exactamente los mismos números que el cuaderno.
 

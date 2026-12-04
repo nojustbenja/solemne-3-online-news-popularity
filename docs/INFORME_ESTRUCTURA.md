@@ -36,7 +36,7 @@
 - **2.4 Calidad de datos y 3 gráficos interpretados:** (citar cuaderno y celda)
 - **2.5 Declaración de datos sintéticos:** No (artículos reales de Mashable, 2013–2015, según documentación UCI).
 - **2.6 Limitaciones (≥3):** ...
-- **2.7 Muestra estratificada del 80 %:** Variable de estratificación, `SEED`, registros y tabla comparativa.
+- **2.7 Muestra estratificada del 80 %:** Variable de estratificación, `OFFICIAL_SEED`, registros y tabla comparativa.
 
 ### 3. Preparación de los datos (`3.2`–`3.6`)
 - *(3.1 va en Anexo A)*
