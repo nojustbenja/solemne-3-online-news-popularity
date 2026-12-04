@@ -50,20 +50,6 @@ DAY_COLUMNS: tuple[str, ...] = tuple(
 WORKDAY_COLUMNS: tuple[str, ...] = tuple(
     c for c in DAY_COLUMNS if c not in {"weekday_is_saturday", "weekday_is_sunday"}
 )
-COUNT_COLUMNS: frozenset[str] = frozenset(
-    {
-        "n_tokens_title",
-        "n_tokens_content",
-        "n_unique_tokens",
-        "n_non_stop_words",
-        "n_non_stop_unique_tokens",
-        "num_hrefs",
-        "num_self_hrefs",
-        "num_imgs",
-        "num_videos",
-        "num_keywords",
-    }
-)
 
 
 def validate_raw_frame(df: pd.DataFrame) -> list[str]:
