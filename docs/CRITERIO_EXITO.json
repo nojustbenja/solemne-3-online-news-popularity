@@ -9,6 +9,6 @@
   "selection_metric": "f1_macro",
   "ratification_status": "ratificado",
   "agreement_date": "2026-12-03",
-  "agreement_reference": "Criterio fijado antes de modelar (PR #1, mergeado 2026-12-02). Acuses verificables en GitHub: Benjamín Zamora (este registro) y Carlita (comentario en el issue #4: https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4). Pendientes de acuse formal en el issue #4: Vicente, Guille y Simón (acuse verbal por WhatsApp 2026-12-03, no verificable desde el repo).",
-  "human_responsibility": "La confirmación corresponde al grupo; a 2026-12-04 hay 2 de 5 acuses verificables en GitHub (Benjamín Zamora y Carlita en el issue #4). Este registro no acredita aprobación independiente de los integrantes restantes mientras no firmen ahí."
+  "agreement_reference": "Criterio fijado antes de modelar (PR #1, mergeado 2026-12-02). Acuses verificables en GitHub (issue #4, verificado 2026-12-04 vía gh): Benjamín Zamora (este registro), Carlita, Simón Aspee y Guillermo Serrano (comentarios «apruebo criterio y variables» en https://github.com/nojustbenja/solemne-3-online-news-popularity/issues/4). Pendiente de acuse formal en el issue #4: Vicente (acuse verbal por WhatsApp 2026-12-03, no verificable desde el repo).",
+  "human_responsibility": "La confirmación corresponde al grupo; a 2026-12-04 hay 4 de 5 acuses verificables en GitHub (issue #4). Este registro no acredita aprobación independiente del integrante restante (Vicente) mientras no firme ahí."
 }
