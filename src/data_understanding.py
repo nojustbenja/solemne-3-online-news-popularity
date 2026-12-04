@@ -15,7 +15,6 @@ from src.config import (POPULARITY_THRESHOLD, PROCESSED_DATA_DIR, RAW_CSV_PATH,
 from src.data_loader import load_raw_dataset
 from src.sampling import verify_sample
 
-DEV_DIR = PROCESSED_DATA_DIR / "dev"
 CHANNELS = ["data_channel_is_lifestyle", "data_channel_is_entertainment", "data_channel_is_bus", "data_channel_is_socmed", "data_channel_is_tech", "data_channel_is_world"]
 DAYS = [f"weekday_is_{day}" for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")]
 

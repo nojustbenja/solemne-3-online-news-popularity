@@ -20,7 +20,7 @@ from sklearn.base import BaseEstimator, TransformerMixin, clone
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
-from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold, StratifiedGroupKFold, cross_validate, train_test_split
+from sklearn.model_selection import RandomizedSearchCV, StratifiedGroupKFold, cross_validate, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeClassifier
 from src import config as project_config
@@ -87,18 +87,6 @@ def evaluate_binary_classifier(y_true, y_pred, y_proba=None) -> dict[str, Any]:
     if y_proba is not None and len(np.unique(y_true)) == 2:
         metrics["roc_auc"] = float(roc_auc_score(y_true, y_proba))
     return metrics
-
-
-def save_model_artifacts(
-    pipeline: Any,
-    metrics: dict[str, Any],
-    pipeline_path: Path = FINAL_PIPELINE_PATH,
-    metrics_path: Path = METRICS_JSON_PATH,
-) -> None:
-    """Persist trained pipeline and evaluation metrics for the Streamlit dashboard."""
-    MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    joblib.dump(pipeline, pipeline_path)
-    metrics_path.write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def artifact_path(mode: str) -> Path:
