@@ -38,7 +38,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from src.config import FINAL_PIPELINE_PATH, METRICS_JSON_PATH, MODELS_DIR, RAW_CSV_PATH, PROCESSED_DATA_DIR, DEV_SEED as SEED, POPULARITY_THRESHOLD
+from src.config import FINAL_PIPELINE_PATH, METRICS_JSON_PATH, MODELS_DIR, RAW_CSV_PATH, PROCESSED_DATA_DIR, DEV_SEED, POPULARITY_THRESHOLD
 
 DEV_SAMPLE_PATH = PROCESSED_DATA_DIR / "dev" / "sample_80.csv"
 
@@ -162,7 +162,7 @@ def validate_mode(mode: str, *, group_number: int | None = None,
     """Fail closed on sample provenance and a human-recorded criterion."""
     artifact_path(mode)
     if mode == "DEV":
-        return getattr(project_config, "DEV_SEED", SEED)
+        return getattr(project_config, "DEV_SEED", DEV_SEED)
     if (type(group_number) is not int
             or group_number != getattr(project_config, "GROUP_NUMBER", None)
             or getattr(project_config, "GROUP_NUMBER_CONFIRMED", False) is not True

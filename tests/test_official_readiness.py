@@ -152,7 +152,7 @@ def test_full_experiment_finishes_with_approved_variables(tmp_path, monkeypatch)
     data.to_csv(sample, index_label="source_row_id")
     digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     (tmp_path / "sample_metadata.json").write_text(json.dumps({
-        "mode": "DEV", "seed": modeling.SEED, "rows": len(data),
+        "mode": "DEV", "seed": modeling.DEV_SEED, "rows": len(data),
         "source_sha256": digest(raw), "sample_sha256": digest(sample)}))
     monkeypatch.setattr(modeling, "RAW_CSV_PATH", raw)
     monkeypatch.setattr(modeling, "DEV_SAMPLE_PATH", sample)

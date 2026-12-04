@@ -11,7 +11,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 from src.config import (POPULARITY_THRESHOLD, PROCESSED_DATA_DIR, RAW_CSV_PATH,
-                        DEV_SEED as SEED, OFFICIAL_SEED, GROUP_NUMBER, GROUP_NUMBER_CONFIRMED)
+                        DEV_SEED, OFFICIAL_SEED, GROUP_NUMBER, GROUP_NUMBER_CONFIRMED)
 from src.data_loader import load_raw_dataset
 from src.sampling import verify_sample
 
@@ -19,7 +19,7 @@ CHANNELS = ["data_channel_is_lifestyle", "data_channel_is_entertainment", "data_
 DAYS = [f"weekday_is_{day}" for day in ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")]
 
 
-def stratified_sample(frame: pd.DataFrame, seed: int = SEED) -> pd.DataFrame:
+def stratified_sample(frame: pd.DataFrame, seed: int = DEV_SEED) -> pd.DataFrame:
     """Muestra sin reemplazo; source_row_id identifica la posición original."""
     data = frame.copy()
     if "source_row_id" in data:
@@ -53,7 +53,7 @@ def run_understanding(seed: int | None = None, mode: str = "DEV") -> dict:
 
     if mode not in {"DEV", "OFFICIAL"}:
         raise ValueError("mode debe ser DEV u OFFICIAL")
-    seed = (SEED if mode == "DEV" else OFFICIAL_SEED) if seed is None else seed
+    seed = (DEV_SEED if mode == "DEV" else OFFICIAL_SEED) if seed is None else seed
     if mode == "OFFICIAL" and seed != GROUP_NUMBER:
         raise ValueError("La semilla oficial debe ser el número de grupo")
     out_dir = PROCESSED_DATA_DIR / ("dev" if mode == "DEV" else "official")
